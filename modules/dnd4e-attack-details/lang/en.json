@@ -1,0 +1,81 @@
+{
+  "dnd4e-attack-details": {
+    "result": "Result",
+    "gmOnly": "Visible to the GM only",
+    "outcome": {
+      "critical": "Critical Hit",
+      "hit": "Hit",
+      "miss": "Miss",
+      "immune": "Immune",
+      "by": "by {margin}",
+      "natural20": "natural 20",
+      "natural1": "natural 1",
+      "systemDiffers": "The system marked this roll as: {text}"
+    },
+    "defence": {
+      "base": "Base {base}",
+      "thisAttack": "this attack {value}"
+    },
+    "damage": {
+      "label": "Damage",
+      "untyped": "Untyped"
+    },
+    "modifier": {
+      "base": "Attack bonus",
+      "ability": "Ability",
+      "halfLevel": "Half level",
+      "proficiency": "Proficiency",
+      "enhancement": "Enhancement",
+      "weapon": "Weapon",
+      "ammo": "Ammunition",
+      "situational": "Situational",
+      "other": "Other",
+      "global": "Global attack modifier",
+      "globalDamage": "Global damage modifier",
+      "damageDice": "Damage dice",
+      "maxDice": "Maximized dice",
+      "critBonus": "Critical bonus",
+      "versatile": "Versatile",
+      "highCrit": "High crit",
+      "damageBonus": "Damage bonus",
+      "extraDamage": "Extra damage",
+      "secondaryDamage": "Secondary damage",
+      "sources": "Possible sources: {sources}",
+      "effect": {
+        "feat": "Feat bonus",
+        "item": "Item bonus",
+        "power": "Power bonus",
+        "race": "Racial bonus",
+        "untyped": "Bonus"
+      }
+    },
+    "settings": {
+      "defenceVisibility": {
+        "name": "Show the target's defence",
+        "hint": "Who sees the value of the defence an attack was rolled against, next to the target's name: (AC 24)."
+      },
+      "marginVisibility": {
+        "name": "Show the margin of the roll",
+        "hint": "Who sees by how much an attack hit or missed: Hit by +5. Whoever sees the margin and the roll total can work out the defence."
+      },
+      "visibility": {
+        "off": "Nobody",
+        "gm": "GM only",
+        "owned": "GM, and players for targets a player owns",
+        "all": "Everyone"
+      },
+      "showNpcModifiers": {
+        "name": "Show monsters' modifiers to players",
+        "hint": "Show players the modifier breakdown of attacks made by actors no player owns. Attacks of player-owned actors always show it."
+      },
+      "showKeywords": {
+        "name": "Show keywords",
+        "hint": "Show the power's keywords above an attack roll: effect types, power sources, custom keywords and the damage type. Damage rolls show the damage type in the formula instead."
+      },
+      "showModifiers": {
+        "name": "Show modifiers",
+        "hint": "Click a roll to see the modifiers it was made of, in place of the system's expression line. Hovering a modifier marks its number in the formula."
+      }
+    }
+  }
+}

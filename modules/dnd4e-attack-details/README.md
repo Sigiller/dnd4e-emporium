@@ -1,0 +1,65 @@
+# D&D 4e Attack Details
+
+A Foundry VTT v14 module for the [dnd4e](https://github.com/EndlesNights/dnd4eBeta) system. It adds pf2e-style
+details to attack roll cards:
+
+- **Result with a margin** — `Result: Hit by +5`, `Miss by −2`, `Critical Hit by +13`, by the 4e rules (a natural 20
+  always hits but is a critical hit only if the total reaches the defence; a natural 1 always misses).
+- **The defence attacked** — `(AC 24)` next to the target, with the unadjusted value struck through when effects or
+  cover-like adjustments changed it for this attack.
+- **Keywords** — the power's keywords as its sheet lists them: effect types, power sources and custom keywords,
+  then the damage types (other than plain physical damage), each in the colour of its type.
+- **Modifiers** — click a roll to see what it was made of, in place of the system's `@wepAttack + @powerMod`
+  line: ability, half level, proficiency, enhancement, effect bonuses, combat advantage and other common attack
+  bonuses. Hovering a modifier marks its number in the formula.
+- **A plain formula** — `1d20 + 3 + 3 + 7` in place of the system's `1d20 + (3 + (3)) + 7 + 0`: no brackets that
+  change nothing, no empty dialog bonus.
+
+Damage roll cards are drawn the way pf2e draws a damage roll:
+
+- **Damage by type in the formula** — the terms of each damage type share a tinted block that ends with the type's
+  icon, the blocks joined by `+`: `1d8 + 7 + 3 [psychic]` + `1d6 [fire]`. The formula is plain: no damage type
+  tags, no brackets that change nothing, no empty dialog bonus. A term without a type goes with the typed term
+  before it, as the system spreads such damage over the typed terms when it applies the roll.
+- **Damage by type under the total** — `(19 [psychic] + 2 [fire])`, when the roll deals damage of more than one
+  type. The split is the system's own: untyped damage is spread over the typed terms.
+- **Critical hit or miss** — `Damage: Critical Hit`, `Damage: Miss`, when the roll used the power's critical or
+  miss formula.
+- **Modifiers** — click the roll to see what it was made of: damage dice, ability, enhancement, the weapon's
+  critical dice, secondary and extra damage, effect bonuses, the bonus typed into the roll dialog. Hovering a
+  modifier marks its number or dice in the formula.
+
+The power's keywords are not repeated on the damage card.
+
+The module also repairs a fault of the system on the way: a critical roll whose formula holds a damage type tag of
+its own (the weapon's critical dice) loses its damage type and is applied as physical damage. When such a roll is
+made, the module gives its terms the type back, so *Apply Damage* uses the right resistances and vulnerabilities.
+Rolls made before the module was enabled are not changed.
+
+The data is captured from the system's own hooks when the attack or damage is rolled and stored on the chat
+message, so messages rolled before the module was enabled keep the system's plain card. Healing rolls are left as
+the system draws them.
+
+## Settings
+
+| Setting | Scope | Default |
+| --- | --- | --- |
+| Show the target's defence | world | GM only |
+| Show the margin of the roll | world | Everyone |
+| Show monsters' modifiers to players | world | on |
+| Show keywords | client | on |
+| Show modifiers | client | on |
+
+The defence and the margin each go to nobody, the GM only, the GM plus players for targets a player owns, or
+everyone. Whoever sees the margin and the roll total can work out the defence. A detail the GM sees and players
+do not has a dotted outline; a detail everyone sees has none.
+
+## Development
+
+```
+npm ci
+npm run check   # lint, typecheck, tests, build
+npm run dev     # rebuild dist/main.js on change
+```
+
+After a rebuild, hard-reload the Foundry tab: module scripts are cached by version.
