@@ -1,7 +1,8 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
-import { attackDetailsTheme } from "../styles/theme.js";
+import { schemeForTextColour } from "../styles/scheme.js";
+import { attackDetailsTheme, inkVariable, tintVariable } from "../styles/theme.js";
 import { AttackCard, type RollHosts } from "./AttackCard.js";
 import { sumSegments } from "../attack/arithmetic.js";
 import type { FormulaRef } from "../attack/types.js";
@@ -13,6 +14,7 @@ import {
   HAS_RESULT_CLASS,
   INSTANCE_CLASS,
   MODIFIERS_HOST_CLASS,
+  SCHEME_ATTRIBUTE,
   TYPED_CLASS,
 } from "./AttackCard.styles.js";
 import { DamageCard, type DamageHosts } from "./DamageCard.js";
@@ -165,11 +167,9 @@ function groupByType(formula: HTMLElement, terms: readonly DamageTypesView[]): H
   formula.classList.add(TYPED_CLASS);
   return runs.map(({ types, nodes }) => {
     const block = createHost("span", INSTANCE_CLASS);
-    const colours = attackDetailsTheme.damage[types.keys[0] ?? ""] ?? attackDetailsTheme.damage.physical;
-    if (colours) {
-      block.style.setProperty("--dad-type-colour", colours.background);
-      block.style.setProperty("--dad-type-ink", colours.ink);
-    }
+    const type = types.keys[0] ?? "";
+    block.style.setProperty("--dad-type-colour", tintVariable(type));
+    block.style.setProperty("--dad-type-ink", inkVariable(type));
     block.dataset.damageType = types.keys.join(",");
     block.dataset.tooltip = types.label;
     nodes[0]?.before(block);
@@ -228,6 +228,26 @@ function rollHosts(diceRoll: HTMLElement, roll: CardView["rolls"][number]): Roll
   return { defence, details, ...modifierHosts(diceRoll, roll.modifiers) };
 }
 
+/** How many frames to wait for a rendered message to be put into the document before giving up on its scheme. */
+const SCHEME_ATTEMPTS = 30;
+
+/**
+ * Mark the message with the colour scheme of its card, read from the computed text colour of the roll. The hook
+ * hands over an element that is not in the document yet, and a detached element has no computed style.
+ */
+function markScheme(message: HTMLElement, sample: HTMLElement, attempt = 0): void {
+  if (!sample.isConnected) {
+    if (attempt < SCHEME_ATTEMPTS) {
+      requestAnimationFrame(() => {
+        markScheme(message, sample, attempt + 1);
+      });
+    }
+    return;
+  }
+  const scheme = schemeForTextColour(getComputedStyle(sample).color);
+  if (scheme) message.setAttribute(SCHEME_ATTRIBUTE, scheme);
+}
+
 /**
  * Draw the card into a rendered chat message. The React root is not tracked: it has no subscriptions, so it is
  * collected together with the message element when the chat log drops or re-renders the message.
@@ -245,6 +265,7 @@ export function mountAttackCard(html: HTMLElement, view: CardView): void {
   });
   const card = createHost("div", CARD_CLASS);
   first.before(card);
+  markScheme(html, first);
 
   const root = createRoot(card);
   // Synchronous, so the chat log measures the message at its final height when it scrolls to the bottom.
@@ -281,6 +302,7 @@ export function mountDamageCard(html: HTMLElement, view: DamageCardView): void {
   const hosts: DamageHosts = { ...modifierHosts(diceRoll, view.modifiers), totals };
   const card = createHost("div", CARD_CLASS);
   diceRoll.before(card);
+  markScheme(html, diceRoll);
 
   const root = createRoot(card);
   flushSync(() => {

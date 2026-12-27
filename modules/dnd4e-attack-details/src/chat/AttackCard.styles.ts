@@ -1,6 +1,6 @@
 import styled, { createGlobalStyle, css } from "styled-components";
 import type { Outcome } from "../attack/outcome.js";
-import { attackDetailsTheme } from "../styles/theme.js";
+import { attackDetailsTheme, inkVariable, schemeVariables, tintVariable, type ColourScheme } from "../styles/theme.js";
 
 /** Class the mount puts on a system `.dice-roll` whose defence text this module replaces. */
 export const HAS_DEFENCE_CLASS = "dad-has-defence";
@@ -17,8 +17,15 @@ const TINT = "16%";
 export const TYPED_CLASS = "dad-typed";
 /** Class of one such block: the terms of one damage type and its icon. */
 export const INSTANCE_CLASS = "dad-instance";
+/** Attribute the mount puts on a chat message to say which colour scheme its card has. */
+export const SCHEME_ATTRIBUTE = "data-dad-scheme";
 /** Class a number of the roll formula carries while its modifier is hovered. */
 export const HIGHLIGHT_CLASS = "dad-highlight";
+
+const variables = (scheme: ColourScheme): string =>
+  schemeVariables(scheme)
+    .map(([name, value]) => `${name}: ${value};`)
+    .join("\n    ");
 
 /**
  * Rules for the system's own markup: hides its "(Con vs. Will)", "Probable Hit!" and "@wepAttack + @powerMod"
@@ -26,6 +33,18 @@ export const HIGHLIGHT_CLASS = "dad-highlight";
  * slides every `.dice-tooltip` of the roll open and shut), and colours a highlighted number.
  */
 export const AttackCardGlobalStyles = createGlobalStyle`
+  /*
+   * Colours by the card's scheme. A card is light until the mount finds light text on it and marks the message
+   * as dark (see schemeForTextColour).
+   */
+  .chat-message {
+    ${variables("light")}
+  }
+
+  .chat-message[${SCHEME_ATTRIBUTE}="dark"] {
+    ${variables("dark")}
+  }
+
   .chat-message .dice-roll.${HAS_DEFENCE_CLASS} .mod-vs-def,
   .chat-message .dice-roll.${HAS_RESULT_CLASS} .hit-prediction {
     display: none;
@@ -64,6 +83,12 @@ export const AttackCardGlobalStyles = createGlobalStyle`
   }
 `;
 
+/**
+ * A chip's border: its own colour on a light card, lightened on a dark one, where a dark fill (a keyword, necrotic)
+ * would otherwise merge with the card.
+ */
+const chipEdge = (colour: string): string => `color-mix(in srgb, #fff var(--dad-chip-edge), ${colour})`;
+
 const gmOnly = css`
   outline: ${({ theme }) => theme.gmOnlyOutline};
   outline-offset: 1px;
@@ -79,7 +104,7 @@ export const TagRow = styled.div`
 
 export const KeywordChip = styled.span`
   padding: 1px 5px;
-  border: 1px solid ${({ theme }) => theme.keywordBorder};
+  border: 1px solid ${({ theme }) => chipEdge(theme.keywordBorder)};
   border-radius: ${({ theme }) => theme.radiusTag};
   background: ${({ theme }) => theme.keywordBackground};
   color: ${({ theme }) => theme.keywordText};
@@ -98,7 +123,7 @@ export const DamageChip = styled(KeywordChip)<{ $type: string }>`
     return (
       colours &&
       css`
-        border-color: ${colours.border};
+        border-color: ${chipEdge(colours.border)};
         background: ${colours.background};
         color: ${colours.text};
       `
@@ -121,21 +146,16 @@ export const TypeTotals = styled.div`
 
 /** One damage type's share: its number and icon in the type's colour. */
 export const TypeTotal = styled.span<{ $type: string }>`
-  ${({ theme, $type }) => {
-    const colours = theme.damage[$type] ?? theme.damage.physical;
-    return css`
-      padding: 0 0.3em;
-      border-radius: ${theme.radiusTag};
-      background: color-mix(in srgb, ${colours?.background ?? "currentColor"} ${TINT}, transparent);
-      color: ${colours?.ink ?? "inherit"};
-      font-weight: bold;
+  padding: 0 0.3em;
+  border-radius: ${({ theme }) => theme.radiusTag};
+  background: color-mix(in srgb, ${({ $type }) => tintVariable($type)} ${TINT}, transparent);
+  color: ${({ $type }) => inkVariable($type)};
+  font-weight: bold;
 
-      i {
-        margin-left: 0.3em;
-        font-size: 0.85em;
-      }
-    `;
-  }}
+  i {
+    margin-left: 0.3em;
+    font-size: 0.85em;
+  }
 `;
 
 /** Sits between the roll's formula and its dice, so it is centred like them. */
