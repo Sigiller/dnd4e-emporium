@@ -29,6 +29,7 @@ declare module "fvtt-types/configuration" {
     "dnd4e-attack-details.showNpcModifiers": boolean;
     "dnd4e-attack-details.showKeywords": boolean;
     "dnd4e-attack-details.showModifiers": boolean;
+    "dnd4e-attack-details.showTargetTabs": boolean;
   }
 
   export interface FlagConfig {

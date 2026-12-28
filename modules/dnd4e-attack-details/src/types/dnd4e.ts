@@ -126,6 +126,37 @@ export interface SpeakerLike {
   token?: string | null;
 }
 
+/** What dnd4e's attack roll dialog holds for one target (helpers/dice.mjs, `targDataArray.targets`). */
+export interface RollDialogTarget {
+  name?: string;
+  /** By common attack bonus key: what the bonus is worth for this attacker, and whether the system ticked it. */
+  targetBonuses?: Record<string, { value?: unknown; shouldApply?: boolean } | undefined>;
+}
+
+/** The part of dnd4e's RollDialog application this module reads (applications/apps/dice/roll-dialog.mjs). */
+export interface RollDialogLike {
+  /** The dialog's form element; null before the first render. */
+  element: HTMLElement | null;
+  /** Index of the target tab shown; the system shows it again on every render. */
+  currentTab?: number;
+  dialogData?: {
+    isAttackRoll?: boolean;
+    targetData?: {
+      /** False when the attack is rolled without a target. */
+      hasTarget?: boolean;
+      /** One entry per target, in the order of the user's targets. */
+      targets?: RollDialogTarget[];
+    };
+  };
+}
+
+/** Core's hover handlers of a placeable, which mark it on the canvas as the pointer over it does. */
+export interface HoverableTokenLike {
+  destroyed?: boolean;
+  _onHoverIn?: (event: Event, options?: { hoverOutOthers?: boolean }) => unknown;
+  _onHoverOut?: (event: Event) => unknown;
+}
+
 /** The `dnd4e` global the system installs (module/dnd4e.mjs). */
 export interface Dnd4eGlobal {
   utils: {

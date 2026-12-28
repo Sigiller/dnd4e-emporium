@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { attackDetailsTheme, inkVariable, schemeVariables, tintVariable } from "../src/styles/theme.js";
+import { attackDetailsTheme, dialogVariables, inkVariable, schemeVariables, tintVariable } from "../src/styles/theme.js";
 
 type Rgb = [number, number, number];
 
@@ -80,4 +80,26 @@ test("a type without colours of its own uses the physical variables", () => {
   assert.equal(tintVariable("fire"), "var(--dad-tint-fire)");
   assert.equal(inkVariable("homebrew"), "var(--dad-ink-physical)");
   assert.equal(tintVariable("toString"), "var(--dad-tint-physical)");
+});
+
+test("the totals of the attack dialog's tabs stay readable in both themes", () => {
+  // Core's parchment (ui/parchment.jpg, average colour) under the dialog's fieldset, and a dark dialog's body
+  const backgrounds: Record<"light" | "dark", { body: Rgb; text: Rgb }> = {
+    light: { body: over([0, 0, 0], [219, 217, 205], 0.05), text: [34, 34, 34] },
+    dark: { body: [34, 29, 33], text: [239, 230, 216] },
+  };
+  for (const scheme of ["light", "dark"] as const) {
+    const { body, text } = backgrounds[scheme];
+    // The active tab is filled with a tenth of the text colour
+    const activeTab = over(text, body, 0.1);
+    const variables = dialogVariables(scheme);
+    assert.deepEqual(
+      variables.map(([name]) => name),
+      ["--dad-good", "--dad-bad"]
+    );
+    for (const [name, value] of variables) {
+      assert.ok(contrast(rgb(value), body) >= 4.5, `${scheme}: ${name} on the dialog`);
+      assert.ok(contrast(rgb(value), activeTab) >= 4.5, `${scheme}: ${name} on the active tab`);
+    }
+  }
 });

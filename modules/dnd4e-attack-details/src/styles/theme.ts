@@ -80,6 +80,24 @@ const OUTCOME_COLOURS: Record<ColourScheme, { good: string; bad: string }> = {
   dark: { good: "#7ed957", bad: "#ff7a6b" },
 };
 
+/**
+ * A bonus and a penalty in the attack roll dialog. The dialog follows core's theme, and core's own good and bad
+ * colours are too pale on the parchment of the light theme, so the light scheme has darker shades of its own.
+ */
+const DIALOG_COLOURS: Record<ColourScheme, { good: string; bad: string }> = {
+  light: { good: "#125412", bad: "#96130a" },
+  dark: OUTCOME_COLOURS.dark,
+};
+
+/** The CSS variables of the attack roll dialog's target tabs for one colour scheme, as [name, value] pairs. */
+export function dialogVariables(scheme: ColourScheme): [name: string, value: string][] {
+  const colours = DIALOG_COLOURS[scheme];
+  return [
+    ["--dad-good", colours.good],
+    ["--dad-bad", colours.bad],
+  ];
+}
+
 /** The damage type whose variables a type uses: its own, or physical for a type without colours (homebrew). */
 const colouredType = (type: string): string => (Object.hasOwn(DAMAGE_COLOURS, type) ? type : "physical");
 

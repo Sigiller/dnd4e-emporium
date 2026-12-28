@@ -49,6 +49,10 @@
         "untyped": "Bonus"
       }
     },
+    "dialog": {
+      "targets": "Targets",
+      "applyToAll": "Apply this target's modifiers to all targets"
+    },
     "settings": {
       "defenceVisibility": {
         "name": "Show the target's defence",
@@ -75,6 +79,10 @@
       "showModifiers": {
         "name": "Show modifiers",
         "hint": "Click a roll to see the modifiers it was made of, in place of the system's expression line. Hovering a modifier marks its number in the formula."
+      },
+      "showTargetTabs": {
+        "name": "Target tabs in the attack dialog",
+        "hint": "When an attack has two or more targets, show a tab for each target in the roll dialog, with what its ticked modifiers add up to, in place of the system's row with arrows. One button copies the shown target's modifiers to all targets."
       }
     }
   }

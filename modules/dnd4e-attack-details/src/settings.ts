@@ -8,6 +8,7 @@ import {
   NPC_MODIFIERS_SETTING,
   SHOW_KEYWORDS_SETTING,
   SHOW_MODIFIERS_SETTING,
+  TARGET_TABS_SETTING,
 } from "./constants.js";
 
 /** Redraw the attack and damage cards already in the chat log so a changed setting shows at once. */
@@ -77,6 +78,16 @@ export function registerSettings(): void {
     default: true,
     onChange: refreshAttackCards,
   });
+
+  // Read each time the attack dialog opens, so a change needs no redraw
+  settings.register(MODULE_ID, TARGET_TABS_SETTING, {
+    name: key(TARGET_TABS_SETTING, "name"),
+    hint: key(TARGET_TABS_SETTING, "hint"),
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
 }
 
 function visibilitySetting(name: VisibilitySetting): DetailVisibility {
@@ -102,4 +113,8 @@ export function showKeywords(): boolean {
 
 export function showModifiers(): boolean {
   return game.settings?.get(MODULE_ID, SHOW_MODIFIERS_SETTING) ?? true;
+}
+
+export function showTargetTabs(): boolean {
+  return game.settings?.get(MODULE_ID, TARGET_TABS_SETTING) ?? true;
 }

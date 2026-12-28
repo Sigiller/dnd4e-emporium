@@ -14,3 +14,4 @@ export const MARGIN_VISIBILITY_SETTING = "marginVisibility";
 export const NPC_MODIFIERS_SETTING = "showNpcModifiers";
 export const SHOW_KEYWORDS_SETTING = "showKeywords";
 export const SHOW_MODIFIERS_SETTING = "showModifiers";
+export const TARGET_TABS_SETTING = "showTargetTabs";

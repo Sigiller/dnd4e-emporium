@@ -3,6 +3,7 @@ import { registerDamageCapture } from "./damage/capture.js";
 import { mountGlobalStyles } from "./chat/mount.js";
 import { registerAttackCardRendering } from "./chat/render.js";
 import { MODULE_ID } from "./constants.js";
+import { registerTargetTabs } from "./dialog/mount.js";
 import { registerSettings } from "./settings.js";
 
 // Runs after the dnd4e system's init hook, which sets CONFIG.DND4E.
@@ -16,4 +17,5 @@ Hooks.once("init", () => {
   registerAttackCapture();
   registerDamageCapture();
   registerAttackCardRendering();
+  registerTargetTabs();
 });

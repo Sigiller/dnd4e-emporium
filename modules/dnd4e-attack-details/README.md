@@ -36,6 +36,22 @@ its own (the weapon's critical dice) loses its damage type and is applied as phy
 made, the module gives its terms the type back, so *Apply Damage* uses the right resistances and vulnerabilities.
 Rolls made before the module was enabled are not changed.
 
+In the attack roll dialog, an attack with two or more targets gets **a tab per target** in place of the system's
+row with arrows:
+
+- Each tab shows the token's portrait and what the target's ticked modifiers add up to (`+2`, `−5`), with the full
+  name as its tooltip. The line under the tabs names the active target, so the tabs and the fields keep their places
+  when another target is chosen.
+- The modifiers and the defence under the tabs belong to the active target. The system already rolled each target
+  with its own modifiers; the dialog showed only the first target's, with the others behind the arrows.
+- The button next to the tabs copies the active target's modifiers and defence to all targets. A checkbox the
+  system fixed (Charge on a charge attack) is left as it is.
+- Pointing at a tab marks the token on the canvas.
+
+The fields stay the system's own, so the roll is made as before. The *Situational Bonus* field is still shared by
+all targets. The tabs keep the dialog in the system's per-target mode; turn the setting off to get the system's
+row and its shared-bonus toggle back.
+
 The data is captured from the system's own hooks when the attack or damage is rolled and stored on the chat
 message, so messages rolled before the module was enabled keep the system's plain card. Healing rolls are left as
 the system draws them.
@@ -49,6 +65,7 @@ the system draws them.
 | Show monsters' modifiers to players | world | on |
 | Show keywords | client | on |
 | Show modifiers | client | on |
+| Target tabs in the attack dialog | client | on |
 
 The defence and the margin each go to nobody, the GM only, the GM plus players for targets a player owns, or
 everyone. Whoever sees the margin and the roll total can work out the defence. A detail the GM sees and players
