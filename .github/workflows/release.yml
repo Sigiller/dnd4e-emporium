@@ -1,0 +1,110 @@
+# One release per module: push tag <module-id>-vX.Y.Z →
+#   check the module → GitHub release <tag> with module.zip (folder = module id) + module.json →
+#   replace module.json in the module's service release <module-id>-latest.
+# download points at this tag's module.zip; manifest points at <module-id>-latest/module.json.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*-v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Resolve the module from the tag
+        id: module
+        run: |
+          set -euo pipefail
+          ID="${TAG%-v*}"
+          VERSION="${TAG##*-v}"
+          if [ ! -f "modules/${ID}/module.json" ]; then
+            echo "::error::Tag ${TAG} names module ${ID}, but modules/${ID}/module.json does not exist"
+            exit 1
+          fi
+          MVER=$(jq -r .version "modules/${ID}/module.json")
+          if [ "${VERSION}" != "${MVER}" ]; then
+            echo "::error::Tag ${TAG} implies version ${VERSION} but modules/${ID}/module.json has ${MVER}. Bump module.json (and package.json) before tagging."
+            exit 1
+          fi
+          echo "id=${ID}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Clone the pinned dnd4e system
+        run: |
+          set -euo pipefail
+          REPO_URL=$(jq -r .dnd4eSystem.repository package.json)
+          VERSION=$(jq -r .dnd4eSystem.version package.json)
+          git clone --depth 1 --branch "$VERSION" "$REPO_URL" "$RUNNER_TEMP/dnd4e"
+          echo "DND4E_SYSTEM_DIR=$RUNNER_TEMP/dnd4e" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - name: Check and build the module and foundry-kit
+        run: npm run check -w "modules/${{ steps.module.outputs.id }}" -w packages/foundry-kit
+
+      - name: Stage module.zip and module.json
+        run: bash scripts/stage-module.sh "${{ steps.module.outputs.id }}" "$TAG"
+
+      - name: Release notes from this module's commits
+        run: |
+          set -euo pipefail
+          ID="${{ steps.module.outputs.id }}"
+          PREV=$(git tag --list "${ID}-v*" --sort=v:refname | awk -v t="$TAG" '$0 == t { print prev; exit } { prev = $0 }')
+          RANGE="${PREV:+${PREV}..}${TAG}"
+          {
+            echo "## ${ID} ${{ steps.module.outputs.version }}"
+            echo
+            git log --format='- %s (%h)' "$RANGE" -- "modules/${ID}"
+            echo
+            echo "Install or update in Foundry with the manifest URL:"
+            echo "https://github.com/${GITHUB_REPOSITORY}/releases/download/${ID}-latest/module.json"
+          } > "$RUNNER_TEMP/notes.md"
+
+      - name: Create the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ steps.module.outputs.id }} v${{ steps.module.outputs.version }}
+          body_path: ${{ runner.temp }}/notes.md
+          make_latest: "false"
+          files: |
+            modules/${{ steps.module.outputs.id }}/staging/module.zip
+            modules/${{ steps.module.outputs.id }}/staging/module.json
+
+      - name: Point the module's manifest URL at this version
+        run: |
+          set -euo pipefail
+          ID="${{ steps.module.outputs.id }}"
+          VERSION="${{ steps.module.outputs.version }}"
+          LATEST="${ID}-latest"
+          if ! gh release view "$LATEST" > /dev/null 2>&1; then
+            gh release create "$LATEST" --target "$GITHUB_SHA" --latest=false \
+              --title "${ID}: manifest (service release)" \
+              --notes "Holds module.json of the newest ${ID} version. Foundry's manifest URL points here; do not delete."
+          else
+            # A release of an older line (e.g. a hotfix) must not move the manifest backwards.
+            CURRENT=$( (gh release download "$LATEST" --pattern module.json --output - 2> /dev/null || echo '{}') | jq -r '.version // ""')
+            NEWEST=$(printf '%s\n%s\n' "$CURRENT" "$VERSION" | sort -V | tail -n 1)
+            if [ "$NEWEST" != "$VERSION" ]; then
+              echo "Manifest stays at ${CURRENT}; ${VERSION} is older."
+              exit 0
+            fi
+          fi
+          gh release upload "$LATEST" "modules/${ID}/staging/module.json" --clobber

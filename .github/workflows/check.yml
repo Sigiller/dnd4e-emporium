@@ -1,0 +1,32 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      # Some modules check their hooks against the dnd4e system sources (verify:system).
+      - name: Clone the pinned dnd4e system
+        run: |
+          set -euo pipefail
+          REPO_URL=$(jq -r .dnd4eSystem.repository package.json)
+          VERSION=$(jq -r .dnd4eSystem.version package.json)
+          git clone --depth 1 --branch "$VERSION" "$REPO_URL" "$RUNNER_TEMP/dnd4e"
+          echo "DND4E_SYSTEM_DIR=$RUNNER_TEMP/dnd4e" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - name: Lint, typecheck, test and build every package
+        run: npm run check

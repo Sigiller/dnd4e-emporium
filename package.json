@@ -1,0 +1,39 @@
+{
+  "name": "dnd4e-emporium",
+  "private": true,
+  "type": "module",
+  "description": "Sigiller's Foundry VTT modules for the dnd4e system, one release per module.",
+  "workspaces": [
+    "packages/*",
+    "modules/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present",
+    "link": "bash scripts/link-modules.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.9.13",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fvtt-types": "github:League-of-Foundry-Developers/foundry-vtt-types#47bfa03c1b3d79d3e155a3c6aac6856a64d2ddcd",
+    "globals": "^17.15.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^5.4.21"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dnd4eSystem": {
+    "repository": "https://github.com/EndlesNights/dnd4eBeta.git",
+    "version": "0.9.3"
+  }
+}

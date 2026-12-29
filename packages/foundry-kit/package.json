@@ -1,0 +1,27 @@
+{
+  "name": "@sigiller/foundry-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared build configs and code for the dnd4e-emporium Foundry modules. Bundled into each module; not a module of its own.",
+  "exports": {
+    "./vite": "./config/vite.js",
+    "./eslint": "./config/eslint.js"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "styled-components": "^6.4.2"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true },
+    "styled-components": { "optional": true }
+  }
+}

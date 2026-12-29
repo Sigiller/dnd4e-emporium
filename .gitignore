@@ -1,0 +1,8 @@
+node_modules/
+dist/
+staging/
+*.log
+.DS_Store
+
+# Screenshots in module docs stay on disk only (binary, grow the history).
+modules/*/docs/screenshots/
