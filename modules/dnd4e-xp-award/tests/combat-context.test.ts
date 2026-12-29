@@ -55,7 +55,7 @@ describe("combat-context recipients", () => {
     const actorsById = new Map(pcs.map((pc) => [pc.id!, pc]));
     actorsById.set("npc1", monster);
 
-    (globalThis as {
+    (globalThis as unknown as {
       game?: {
         actors: {
           contents: Actor.Implementation[];

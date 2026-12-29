@@ -6,10 +6,10 @@ Repository: https://github.com/Sigiller/dnd4e-xp-award
 
 ## Install
 
-Manifest URL (always use **latest** for updates):
+Manifest URL:
 
 ```
-https://github.com/Sigiller/dnd4e-xp-award/releases/latest/download/module.json
+https://github.com/Sigiller/dnd4e-emporium/releases/download/dnd4e-xp-award-latest/module.json
 ```
 
 ## Setup
@@ -23,25 +23,18 @@ Drag actors from the sidebar or compendiums into the enemy list. Identical monst
 
 ## Development
 
-- Install the module under `Data/modules/dnd4e-xp-award` (or symlink this repo there).
+This module lives in the [dnd4e-emporium](https://github.com/Sigiller/dnd4e-emporium) monorepo. Run `npm ci` at the
+repository root, then from this folder:
 
 ```bash
-cd Data/modules/dnd4e-xp-award
-npm install
-npm run build      # outputs dist/main.js
-npm run dev        # watch mode
-npm test
+npm run check      # lint + typecheck + tests + build
+npm run dev        # rebuild dist/ on change
 ```
-
-## Versioning
-
-The **`version`** field in **`module.json`** is what Foundry reads. Root **`package.json`** mirrors the same semver for tooling. Bump both together before tagging a release.
 
 ## Releases
 
-Tag a commit with **`v*.*.*`** (e.g. `v0.1.0`). The tag **must** match `version` in `module.json` (without the leading `v`). The [Release workflow](.github/workflows/release.yml) builds `module.zip` (top-level folder `dnd4e-xp-award/`) and uploads **`module.json`** + **`module.zip`** to the GitHub Release; both files set `manifest` / `download` to that tag’s asset URLs (Foundry can install from the release `module.json` URL).
-
-**Install from GitHub (after a release exists):** in Foundry, paste the manifest URL from the release page, e.g. `https://github.com/Sigiller/dnd4e-xp-award/releases/latest/download/module.json` (or the same path under a specific tag for a pinned version).
+Bump `version` in `module.json` and `package.json` together, then push the tag `dnd4e-xp-award-vX.Y.Z`. The
+monorepo release workflow builds `module.zip` and `module.json` and updates the manifest URL above.
 
 ## Recommended modules
 

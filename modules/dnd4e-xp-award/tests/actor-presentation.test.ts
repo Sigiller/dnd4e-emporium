@@ -11,7 +11,7 @@ describe("actor-presentation compendium enemies", () => {
     (globalThis as { CONFIG?: object; game?: object }).CONFIG = {
       DND4E: { creatureRole: {}, creatureRoleSecond: {}, skills: {} },
     };
-    (globalThis as { game?: { actors: { get: () => undefined } } }).game = {
+    (globalThis as unknown as { game?: { actors: { get: () => undefined } } }).game = {
       actors: { get: () => undefined },
     };
 
