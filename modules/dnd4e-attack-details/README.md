@@ -111,10 +111,19 @@ do not has a dotted outline; a detail everyone sees has none.
 
 ## Development
 
-```
-npm ci
-npm run check   # lint, typecheck, tests, build
-npm run dev     # rebuild dist/main.js on change
+This module lives in the [dnd4e-emporium](https://github.com/Sigiller/dnd4e-emporium) monorepo. Run `npm ci` at the
+repository root, then from this folder:
+
+```bash
+npm run check      # lint + typecheck + tests + build
+npm run dev        # rebuild dist/ on change
 ```
 
 After a rebuild, hard-reload the Foundry tab: module scripts are cached by version.
+
+## Releases
+
+Manifest URL: `https://github.com/Sigiller/dnd4e-emporium/releases/download/dnd4e-attack-details-latest/module.json`
+
+Bump `version` in `module.json` and `package.json` together, then push the tag `dnd4e-attack-details-vX.Y.Z`. The
+monorepo release workflow builds `module.zip` and `module.json` and updates the manifest URL above.

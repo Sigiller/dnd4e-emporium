@@ -1,4 +1,4 @@
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
 import { MODULE_ID } from "../constants.js";
 import { localize } from "../i18n.js";
@@ -59,7 +59,7 @@ function mountTargetTabs(app: RollDialogLike): void {
   const scheme = schemeForTextColour(getComputedStyle(form).color) ?? "light";
   for (const [name, value] of dialogVariables(scheme)) host.style.setProperty(name, value);
   header.before(host);
-  const root: Root = createRoot(host);
+  const root = createRoot(host);
 
   const hoverable = tokens as unknown as HoverableTokenLike[];
   let hovered: number | null = null;
