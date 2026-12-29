@@ -55,6 +55,10 @@ const SHARED_RULES = {
   "@typescript-eslint/no-empty-object-type": "off",
   "@typescript-eslint/no-unnecessary-type-assertion": "off",
   "no-useless-assignment": "off",
+  // fvtt-types declares documents without constructors the rule can follow: every
+  // game.actors.get(...) or folder lookup is flagged (typescript-eslint 8.7x strict additions).
+  "@typescript-eslint/no-unsafe-class-instance-assignment": "off",
+  "@typescript-eslint/no-unsafe-never": "off",
 };
 
 /** Test files use node:test and loose fixtures. */
