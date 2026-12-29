@@ -2,7 +2,7 @@
   "id": "dnd4e-lootbox",
   "title": "D&D 4e Lootbox",
   "description": "<p>Buyable lootboxes with 1–4 random magic items from the 4e compendium, built on linked roll tables. Foundry v14, dnd4e system.</p>",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": [
     {
       "name": "Sigiller",
