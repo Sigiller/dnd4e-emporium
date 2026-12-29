@@ -128,9 +128,12 @@ These are exact probabilities, not simulation. The tests check that every level 
 
 ## Development
 
+This module lives in the [dnd4e-emporium](https://github.com/Sigiller/dnd4e-emporium) monorepo. Run `npm ci` at the
+repository root, then from this folder:
+
 ```bash
-npm ci
 npm run check            # lint + typecheck + tests + build
+npm run dev              # rebuild dist/ on change
 npm run export-pool      # refresh tests/fixtures/pool-prices.json from the compendium LevelDB
 npm run calibrate        # print fitted default prices and odds; add -- --write to update src/model/prices.ts
 ```

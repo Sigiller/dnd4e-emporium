@@ -5,10 +5,12 @@
  * classic-level build bundled in the Foundry app.
  *
  *   npm run export-pool -- [path/to/dnd-4e-compendium] [path/to/foundry/app]
+ *
+ * The compendium defaults to $FOUNDRY_DATA/modules/dnd-4e-compendium (FOUNDRY_DATA defaults to ~/Foundry12/Data).
  */
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { classifyItem, type CompendiumItemLike, type PoolEntry } from "../src/pool/classify.js";
 import { poolCellKey } from "../src/model/types.js";
@@ -22,7 +24,8 @@ interface LevelDb {
 }
 type ClassicLevelCtor = new (path: string, options: { valueEncoding: "json" }) => LevelDb;
 
-const compendiumDir = resolve(process.argv[2] ?? "../dnd-4e-compendium");
+const foundryData = process.env.FOUNDRY_DATA ?? join(homedir(), "Foundry12", "Data");
+const compendiumDir = resolve(process.argv[2] ?? join(foundryData, "modules", "dnd-4e-compendium"));
 const foundryApp = resolve(
   process.argv[3] ?? "/Applications/Foundry Virtual Tabletop v14.app/Contents/Resources/app"
 );
