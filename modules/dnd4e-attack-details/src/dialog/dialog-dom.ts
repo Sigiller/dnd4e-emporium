@@ -14,10 +14,15 @@ export interface DialogParts {
   toggle: HTMLButtonElement | null;
 }
 
+/** The dialog's panels: one per target, or a single one without a target when the attack has none. */
+export function targetPanels(form: HTMLElement): HTMLElement[] {
+  return [...form.querySelectorAll<HTMLElement>(".multitarget-tab")];
+}
+
 /** The parts of an attack dialog with two or more targets; null for any other dialog. */
 export function dialogParts(form: HTMLElement): DialogParts | null {
   const header = form.querySelector<HTMLElement>(".multitarget-np-flex");
-  const panels = [...form.querySelectorAll<HTMLElement>(".multitarget-tab")];
+  const panels = targetPanels(form);
   if (!header || panels.length < 2) return null;
   return { header, panels, toggle: form.querySelector<HTMLButtonElement>("#multibonus-toggle") };
 }
@@ -56,4 +61,25 @@ export function showPanel(panels: readonly HTMLElement[], index: number): void {
 export function targetTitle(panel: HTMLElement): string | null {
   const title = panel.querySelector<HTMLElement>("[id^='targetName-']")?.textContent.trim();
   return title === undefined || title === "" ? null : title;
+}
+
+type SharedField = HTMLInputElement | HTMLSelectElement;
+
+/** The fields that are not a target's own: the situational bonus, the number of d20s, the roll mode, the flavour. */
+function sharedFields(form: HTMLElement): SharedField[] {
+  return [...form.querySelectorAll<SharedField>("input[name], select[name]")].filter(
+    (field) => !field.disabled && field.type !== "checkbox" && parseFieldName(field.name) === null
+  );
+}
+
+/** What the user entered into the fields all targets share, by field name. */
+export function readSharedFields(form: HTMLElement): Record<string, string> {
+  return Object.fromEntries(sharedFields(form).map((field) => [field.name, field.value]));
+}
+
+export function writeSharedFields(form: HTMLElement, values: Readonly<Record<string, string>>): void {
+  for (const field of sharedFields(form)) {
+    const value = values[field.name];
+    if (value !== undefined) field.value = value;
+  }
 }

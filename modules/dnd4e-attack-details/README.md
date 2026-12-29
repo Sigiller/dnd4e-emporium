@@ -46,11 +46,46 @@ row with arrows:
   with its own modifiers; the dialog showed only the first target's, with the others behind the arrows.
 - The button next to the tabs copies the active target's modifiers and defence to all targets. A checkbox the
   system fixed (Charge on a charge attack) is left as it is.
+- The small cross on the corner of the active target's tab removes that target from the attack.
 - Pointing at a tab marks the token on the canvas.
 
 The fields stay the system's own, so the roll is made as before. The *Situational Bonus* field is still shared by
 all targets. The tabs keep the dialog in the system's per-target mode; turn the setting off to get the system's
 row and its shared-bonus toggle back.
+
+The dialog **follows the user's targets** while it is open, with or without the tabs: a token targeted on the
+canvas gets a panel (and a tab), a token no longer targeted loses it. What was entered for the targets that stay,
+and in the shared fields, is kept. The system pairs the dialog's panels with the targets by position at the
+moment of the roll, so without this a change of targets behind an open dialog gave the modifiers to the wrong
+targets.
+
+**Area templates.** The template the system places for a burst, a blast or a wall (*Place Measured Template*):
+
+- **targets the creatures standing in it.** By default the power's *Target* line decides whom: a line naming
+  enemies or allies targets that side, any other line ("each creature in burst") everyone. The user of a close
+  power is left out unless the line names it ("you and each ally"). Dead creatures, tokens without an actor and
+  tokens the user cannot see are left out. With nobody in the area the user's targets are cleared. An aura does
+  not change the targets. A power with its own *Auto Target* mode (and *Include Self* box) is targeted by that
+  mode, whatever the setting says. The module does this in place of the system's own targeting, which in dnd4e
+  0.9.3 also replaces the GM's targets when a player places a template, targets tokens hidden from the user,
+  fails on a token without an actor, and keeps the old targets when the area is empty.
+- **opens the power's attack dialog** when it targeted somebody and the power has an attack roll, so the attack
+  button on the card needs no click (also for a consumable used up by this very use). With nobody in the area a notification says so and no dialog opens. No
+  dialog either when an attack dialog is open already (it follows the new targets), or when the power is used
+  with fast-forward: the system then rolls the attack itself.
+- **is deleted after the power's attack or damage roll**, on the client of the user who placed it. Templates of
+  zones, conjurations, auras, walls and sustained powers stay, and so does a template whose region was given a
+  behaviour. A power that rolls neither an attack nor damage keeps its template; an attack rolled without a
+  target does too, until the damage roll.
+
+**Undo of a hit point change.** With the 4e Compendium module's *HP Messages* setting on, every change of a
+creature's hit points or temporary hit points is reported in chat ("Orana −20 HP"). The GM sees an undo button on
+such a message. It takes the change back from the creature's current values, so what happened to the creature
+since then stays: undoing 20 damage gives 20 hit points back, up to the maximum, and undoing temporary hit points
+does not go below zero. The message is then struck through and marked "Undone" for everyone; the undo itself
+posts no message. To undo several changes of one creature, go from the newest to the oldest: with the stop at
+the maximum, another order can end on other numbers. Only messages created while this module is active have the button, and the module must be
+active on the client that made the change.
 
 The data is captured from the system's own hooks when the attack or damage is rolled and stored on the chat
 message, so messages rolled before the module was enabled keep the system's plain card. Healing rolls are left as
@@ -66,6 +101,9 @@ the system draws them.
 | Show keywords | client | on |
 | Show modifiers | client | on |
 | Target tabs in the attack dialog | client | on |
+| Area templates target creatures | world | As the power's Target line says |
+| Remove area templates after the roll | world | on |
+| Open the attack dialog after a template | client | on |
 
 The defence and the margin each go to nobody, the GM only, the GM plus players for targets a player owns, or
 everyone. Whoever sees the margin and the roll total can work out the defence. A detail the GM sees and players

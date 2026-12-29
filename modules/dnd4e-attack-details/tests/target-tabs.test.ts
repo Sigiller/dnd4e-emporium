@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyToAll, clampTab, formatTotal, parseFieldName, targetTotal, type TargetChoices } from "../src/dialog/target-tabs.js";
+import { applyToAll, carryOver, clampTab, formatTotal, parseFieldName, sameTargets, tabAfterChange, targetTotal, type TargetChoices } from "../src/dialog/target-tabs.js";
 
 const VALUES = { comAdv: 2, cover: -2, concealTotal: -5, bloodied: 0, charge: 1 };
 
@@ -82,4 +82,29 @@ test("keeps the shown tab inside the range", () => {
   assert.equal(clampTab(Number.NaN, 5), 0);
   assert.equal(clampTab(1.5, 5), 0);
   assert.equal(clampTab(0, 0), 0);
+});
+
+test("carries a target's choices over by token, not by position", () => {
+  assert.deepEqual(carryOver(["a", "b", "c"], ["a", "c"]), [0, 2]);
+  assert.deepEqual(carryOver(["a", "b"], ["b", "x", "a"]), [1, null, 0]);
+  assert.deepEqual(carryOver([], ["a"]), [null]);
+  assert.deepEqual(carryOver(["a"], []), []);
+});
+
+test("keeps the shown target shown when the targets change", () => {
+  assert.equal(tabAfterChange(["a", "b", "c"], 2, ["c", "a"]), 0);
+  assert.equal(tabAfterChange(["a", "b", "c"], 1, ["a", "b", "c", "d"]), 1);
+});
+
+test("shows the neighbour of a removed target", () => {
+  assert.equal(tabAfterChange(["a", "b", "c"], 1, ["a", "c"]), 1);
+  assert.equal(tabAfterChange(["a", "b", "c"], 2, ["a", "b"]), 1);
+  assert.equal(tabAfterChange(["a"], 0, []), 0);
+});
+
+test("tells whether the targets changed", () => {
+  assert.equal(sameTargets(["a", "b"], ["a", "b"]), true);
+  assert.equal(sameTargets(["a", "b"], ["b", "a"]), false);
+  assert.equal(sameTargets(["a"], ["a", "b"]), false);
+  assert.equal(sameTargets([], []), true);
 });

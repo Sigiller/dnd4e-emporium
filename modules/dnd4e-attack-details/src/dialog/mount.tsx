@@ -7,6 +7,7 @@ import { schemeForTextColour } from "../styles/scheme.js";
 import { attackDetailsTheme, dialogVariables } from "../styles/theme.js";
 import type { HoverableTokenLike, RollDialogLike } from "../types/dnd4e.js";
 import { dialogParts, readChoices, showPanel, targetTitle, writeChoices } from "./dialog-dom.js";
+import { forgetDialog, registerTargetSync, releaseTarget, trackDialog } from "./sync.js";
 import { applyToAll, clampTab, formatTotal, targetTotal } from "./target-tabs.js";
 import { TargetTabs, type TargetTabView } from "./TargetTabs.js";
 
@@ -71,6 +72,7 @@ function mountTargetTabs(app: RollDialogLike): void {
   const labels = {
     targets: localize(`${MODULE_ID}.dialog.targets`),
     applyToAll: localize(`${MODULE_ID}.dialog.applyToAll`),
+    removeTarget: localize(`${MODULE_ID}.dialog.removeTarget`),
   };
   const activeTab = (): number => clampTab(app.currentTab ?? 0, panels.length);
 
@@ -109,6 +111,11 @@ function mountTargetTabs(app: RollDialogLike): void {
             });
             draw();
           }}
+          onRemove={() => {
+            // The dialog is redrawn for the targets that are left
+            const token = tokens[activeTab()];
+            if (token?.id) releaseTarget(token.id);
+          }}
           onHover={hover}
         />
       </ThemeProvider>
@@ -127,12 +134,18 @@ function mountTargetTabs(app: RollDialogLike): void {
   });
 }
 
-/** Draw the target tabs into dnd4e's attack roll dialog whenever it renders, and remove them when it closes. */
+/**
+ * Keep dnd4e's attack roll dialog in step with the user's targets, and draw the target tabs into it whenever it
+ * renders; both are undone when it closes.
+ */
 export function registerTargetTabs(): void {
+  registerTargetSync();
   Hooks.on(
     "renderRollDialog" as never,
     ((app: RollDialogLike) => {
       try {
+        // First, so that the tabs read the fields as the user left them
+        trackDialog(app);
         mountTargetTabs(app);
       } catch (error) {
         // A failure here must leave the system's own dialog usable
@@ -143,6 +156,7 @@ export function registerTargetTabs(): void {
   Hooks.on(
     "closeRollDialog" as never,
     ((app: RollDialogLike) => {
+      forgetDialog(app);
       unmount(app);
     }) as never
   );

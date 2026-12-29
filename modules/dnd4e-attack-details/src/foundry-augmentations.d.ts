@@ -1,6 +1,8 @@
 import type { AttackFlag } from "./attack/types.js";
 import type { DamageFlag } from "./damage/types.js";
 import type { DetailVisibility } from "./attack/visibility.js";
+import type { HpChangeFlag } from "./hp/hp-change.js";
+import type { AreaTargeting } from "./templates/area-targets.js";
 import type { Dnd4eGlobal } from "./types/dnd4e.js";
 
 declare global {
@@ -30,6 +32,9 @@ declare module "fvtt-types/configuration" {
     "dnd4e-attack-details.showKeywords": boolean;
     "dnd4e-attack-details.showModifiers": boolean;
     "dnd4e-attack-details.showTargetTabs": boolean;
+    "dnd4e-attack-details.areaTargeting": AreaTargeting;
+    "dnd4e-attack-details.removeAreaTemplates": boolean;
+    "dnd4e-attack-details.attackAfterTemplate": boolean;
   }
 
   export interface FlagConfig {
@@ -37,6 +42,7 @@ declare module "fvtt-types/configuration" {
       "dnd4e-attack-details": {
         attack?: AttackFlag;
         damage?: DamageFlag;
+        hpChange?: HpChangeFlag;
       };
     };
   }

@@ -2,6 +2,7 @@
  * Typed cast points for the dnd4e system objects this module reads (dnd4e 0.9.3).
  */
 import type { CommonBonus } from "../attack/modifiers.js";
+import type { AreaPower } from "../templates/area-targets.js";
 
 /** One change of a dnd4e ActiveEffect (effect.system.changes). */
 export interface Dnd4eEffectChange {
@@ -133,6 +134,29 @@ export interface RollDialogTarget {
   targetBonuses?: Record<string, { value?: unknown; shouldApply?: boolean } | undefined>;
 }
 
+/** What the attack roll dialog is drawn from (helpers/dice.mjs, `targDataArray`). */
+export interface RollDialogTargetData {
+  /** False when the attack is rolled without a target. */
+  hasTarget?: boolean;
+  /** One entry per target, in the order of the user's targets; a single empty one when there is no target. */
+  targets?: RollDialogTarget[];
+}
+
+/**
+ * The roll the dialog was opened for (helpers/dice.mjs, `rollConfig`): what `d20Roll` was called with, the
+ * situational "@bonus" added to its parts.
+ */
+export interface RollDialogConfig {
+  parts?: (string | number)[];
+  actor?: unknown;
+  data?: { item?: { attack?: { def?: string | null } } } | null;
+  /** `attackedDef` is the defence the dialog offers for a target; the system sets it only for an attack with targets. */
+  options?: { attackedDef?: string | null } | null;
+  /** The same object as the dialog's `targetData`; the roll reads the targets' bonus values from it. */
+  targDataArray?: RollDialogTargetData;
+  [key: string]: unknown;
+}
+
 /** The part of dnd4e's RollDialog application this module reads (applications/apps/dice/roll-dialog.mjs). */
 export interface RollDialogLike {
   /** The dialog's form element; null before the first render. */
@@ -141,13 +165,20 @@ export interface RollDialogLike {
   currentTab?: number;
   dialogData?: {
     isAttackRoll?: boolean;
-    targetData?: {
-      /** False when the attack is rolled without a target. */
-      hasTarget?: boolean;
-      /** One entry per target, in the order of the user's targets. */
-      targets?: RollDialogTarget[];
-    };
+    targetData?: RollDialogTargetData;
   };
+  rollConfig?: RollDialogConfig;
+  render?: () => Promise<unknown>;
+}
+
+/** What `d20Roll` opens the dialog with. */
+export interface RollDialogArguments {
+  dialogData?: { targetData?: RollDialogTargetData };
+}
+
+/** The RollDialog class: `d20Roll` opens the dialog through this static method. */
+export interface RollDialogClassLike {
+  asPromise?: (args: RollDialogArguments) => Promise<unknown>;
 }
 
 /** Core's hover handlers of a placeable, which mark it on the canvas as the pointer over it does. */
@@ -157,8 +188,72 @@ export interface HoverableTokenLike {
   _onHoverOut?: (event: Event) => unknown;
 }
 
+/** The part of a TokenDocument the area templates read. */
+export interface AreaTokenLike {
+  id: string | null;
+  disposition: number;
+  hidden: boolean;
+  actor: { uuid: string; statuses?: Set<string> } | null;
+  /** The token on the canvas; null when the scene is not the one viewed. */
+  object: { visible?: boolean } | null;
+  testInsideRegion: (region: TemplateRegionLike) => boolean;
+}
+
+/** The part of a power's data the area templates read; an Item and its plain data both have it. */
+export interface TemplatePowerLike {
+  system?: AreaPower & { autoTarget?: { mode?: string | null; includeSelf?: boolean | null } | null };
+}
+
+/** The part of an actor the undo of a hit point change reads and writes. */
+export interface HpActorLike {
+  uuid: string;
+  name: string;
+  /** A creature that never had temporary hit points has null there. */
+  system: { attributes: { hp: { value: number | null; max: number | null }; temphp: { value: number | null } } };
+  update: (data: Record<string, number>, options?: Record<string, unknown>) => Promise<unknown>;
+}
+
+/** A power on an actor, as far as the module needs it to open the power's attack (documents/item.mjs). */
+export interface AttackingItemLike extends TemplatePowerLike {
+  hasAttack?: boolean;
+  /** Opens the attack dialog, or rolls at once when the options ask for fast-forward. */
+  rollAttack?: (options?: Record<string, unknown>) => Promise<unknown>;
+}
+
+/** The part of dnd4e's Actor4e the module wraps (documents/actor.mjs). */
+export interface PowerUserLike {
+  /**
+   * Uses a power. With `fastForward` the system posts the card, places the template and rolls the attack and the
+   * damage one after another, without dialogs.
+   */
+  usePower?: (this: unknown, item: { uuid?: string } | null | undefined, options?: { fastForward?: boolean }) => Promise<unknown>;
+}
+
+/**
+ * A RegionDocument as dnd4e's `Item4e#placeTemplate` creates it for a power: the flags name the power and the
+ * actor using it, and keep the power's data in case the item is gone.
+ */
+export interface TemplateRegionLike {
+  id: string | null;
+  parent: {
+    tokens: Iterable<AreaTokenLike>;
+    regions: Iterable<TemplateRegionLike>;
+    deleteEmbeddedDocuments: (type: "Region", ids: string[]) => Promise<unknown>;
+  } | null;
+  /** By user id; the system makes the user who placed the template its owner. */
+  ownership?: Record<string, number | undefined>;
+  behaviors?: { size: number };
+  flags: { dnd4e?: { origin?: unknown; actorUuid?: unknown; item?: TemplatePowerLike | null } };
+}
+
 /** The `dnd4e` global the system installs (module/dnd4e.mjs). */
 export interface Dnd4eGlobal {
+  helpers?: {
+    dice?: {
+      /** Builds the per-target data of an attack and opens the roll dialog with it (helpers/dice.mjs). */
+      d20Roll?: (form: null, config: Record<string, unknown>) => Promise<unknown>;
+    };
+  };
   utils: {
     /** The weapon or implement a power is used with; null when it uses none. */
     getWeaponUse: (itemData: unknown, actor: unknown) => Dnd4eWeaponLike | null;

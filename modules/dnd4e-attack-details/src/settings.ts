@@ -1,11 +1,15 @@
 import { DETAIL_VISIBILITY_VALUES, isDetailVisibility, type DetailVisibility } from "./attack/visibility.js";
+import { AREA_TARGETING_VALUES, isAreaTargeting, type AreaTargeting } from "./templates/area-targets.js";
 import {
+  AREA_TARGETING_SETTING,
+  ATTACK_AFTER_TEMPLATE_SETTING,
   ATTACK_FLAG,
   DAMAGE_FLAG,
   DEFENCE_VISIBILITY_SETTING,
   MARGIN_VISIBILITY_SETTING,
   MODULE_ID,
   NPC_MODIFIERS_SETTING,
+  REMOVE_TEMPLATES_SETTING,
   SHOW_KEYWORDS_SETTING,
   SHOW_MODIFIERS_SETTING,
   TARGET_TABS_SETTING,
@@ -88,6 +92,36 @@ export function registerSettings(): void {
     type: Boolean,
     default: true,
   });
+
+  // Both are read when a template is placed or a roll is made
+  settings.register(MODULE_ID, AREA_TARGETING_SETTING, {
+    name: key(AREA_TARGETING_SETTING, "name"),
+    hint: key(AREA_TARGETING_SETTING, "hint"),
+    scope: "world",
+    config: true,
+    type: String,
+    choices: Object.fromEntries(AREA_TARGETING_VALUES.map((value) => [value, `${MODULE_ID}.settings.${AREA_TARGETING_SETTING}.${value}`])),
+    default: "text",
+  });
+
+  settings.register(MODULE_ID, REMOVE_TEMPLATES_SETTING, {
+    name: key(REMOVE_TEMPLATES_SETTING, "name"),
+    hint: key(REMOVE_TEMPLATES_SETTING, "hint"),
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  // Each user's own choice, as the dialog opens on the client of the user who placed the template
+  settings.register(MODULE_ID, ATTACK_AFTER_TEMPLATE_SETTING, {
+    name: key(ATTACK_AFTER_TEMPLATE_SETTING, "name"),
+    hint: key(ATTACK_AFTER_TEMPLATE_SETTING, "hint"),
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
 }
 
 function visibilitySetting(name: VisibilitySetting): DetailVisibility {
@@ -117,4 +151,17 @@ export function showModifiers(): boolean {
 
 export function showTargetTabs(): boolean {
   return game.settings?.get(MODULE_ID, TARGET_TABS_SETTING) ?? true;
+}
+
+export function getAreaTargeting(): AreaTargeting {
+  const value = game.settings?.get(MODULE_ID, AREA_TARGETING_SETTING);
+  return isAreaTargeting(value) ? value : "text";
+}
+
+export function removeAreaTemplates(): boolean {
+  return game.settings?.get(MODULE_ID, REMOVE_TEMPLATES_SETTING) ?? true;
+}
+
+export function attackAfterTemplate(): boolean {
+  return game.settings?.get(MODULE_ID, ATTACK_AFTER_TEMPLATE_SETTING) ?? true;
 }

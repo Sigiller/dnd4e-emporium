@@ -51,7 +51,8 @@
     },
     "dialog": {
       "targets": "Targets",
-      "applyToAll": "Apply this target's modifiers to all targets"
+      "applyToAll": "Apply this target's modifiers to all targets",
+      "removeTarget": "Remove this target from the attack"
     },
     "settings": {
       "defenceVisibility": {
@@ -82,8 +83,32 @@
       },
       "showTargetTabs": {
         "name": "Target tabs in the attack dialog",
-        "hint": "When an attack has two or more targets, show a tab for each target in the roll dialog, with what its ticked modifiers add up to, in place of the system's row with arrows. One button copies the shown target's modifiers to all targets."
+        "hint": "When an attack has two or more targets, show a tab for each target in the roll dialog, with what its ticked modifiers add up to, in place of the system's row with arrows. One button copies the shown target's modifiers to all targets, the cross on the corner of the shown target's tab removes it from the attack."
+      },
+      "areaTargeting": {
+        "name": "Area templates target creatures",
+        "hint": "When a template is placed for a burst, a blast or a wall, target the creatures standing in it. A power with its own Auto Target mode is targeted by that mode, whatever is chosen here. Dead creatures and tokens the user cannot see are left out.",
+        "text": "As the power's Target line says",
+        "all": "All creatures in the area",
+        "enemies": "Enemies in the area",
+        "off": "Off"
+      },
+      "removeAreaTemplates": {
+        "name": "Remove area templates after the roll",
+        "hint": "Delete a power's template once its attack or damage is rolled. Templates of zones, conjurations, auras, walls and sustained powers stay, and so does a template whose region was given a behaviour."
+      },
+      "attackAfterTemplate": {
+        "name": "Open the attack dialog after a template",
+        "hint": "When a placed template has targeted creatures and the power has an attack roll, open the power's attack dialog at once, without a click on the card's attack button. Not for a power used with fast-forward, which the system rolls by itself."
       }
+    },
+    "templates": {
+      "noTargets": "No creature to attack in the area."
+    },
+    "hp": {
+      "undo": "Undo this hit point change",
+      "reverted": "Undone",
+      "noActor": "The creature of this message is no longer there."
     }
   }
 }

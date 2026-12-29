@@ -69,3 +69,29 @@ export function clampTab(wanted: number, count: number): number {
   if (!Number.isInteger(wanted) || count <= 0) return 0;
   return Math.min(Math.max(wanted, 0), count - 1);
 }
+
+/**
+ * Where each target of a redrawn dialog takes its choices from: the position the same token had before, or null
+ * for a token that was not a target then. `before` and `after` hold token ids in the order of the dialog's tabs.
+ */
+export function carryOver(before: readonly string[], after: readonly string[]): (number | null)[] {
+  return after.map((id) => {
+    const index = before.indexOf(id);
+    return index === -1 ? null : index;
+  });
+}
+
+/**
+ * The tab to show after the targets changed: the target shown before when it is still one, otherwise the tab at
+ * the same position, so that removing a target shows its neighbour.
+ */
+export function tabAfterChange(before: readonly string[], shown: number, after: readonly string[]): number {
+  const id = before[shown];
+  const kept = id === undefined ? -1 : after.indexOf(id);
+  return kept === -1 ? clampTab(shown, after.length) : kept;
+}
+
+/** Whether two lists of token ids name the same targets in the same order. */
+export function sameTargets(before: readonly string[], after: readonly string[]): boolean {
+  return before.length === after.length && before.every((id, index) => id === after[index]);
+}

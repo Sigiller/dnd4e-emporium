@@ -101,6 +101,42 @@ export const Title = styled.div`
   white-space: nowrap;
 `;
 
+/** A tab with the button drawn over it; the button is outside the tab's own button, as HTML requires. */
+export const TabItem = styled.div`
+  position: relative;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+`;
+
+/**
+ * The small cross on the top right corner of the shown target's tab. It is drawn over the tab without taking
+ * room, so the tabs keep their places; its colours are fixed, to read in either theme.
+ */
+export const Remove = styled.button`
+  && {
+    ${plainButton}
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 50%;
+    background: #1f1f1f;
+    color: #fff;
+    font-size: 8px;
+    line-height: 1;
+
+    &:hover {
+      background: #a3231a;
+    }
+  }
+`;
+
 export const Total = styled.span<{ $sign: "good" | "bad" | "none" }>`
   flex: none;
   /* Wide enough for "−5", so a tab keeps its width, and the row its tabs, when a total changes */

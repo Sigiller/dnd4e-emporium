@@ -2,7 +2,7 @@
   "id": "dnd4e-attack-details",
   "title": "D&D 4e Attack Details",
   "description": "Adds pf2e-style details to dnd4e attack and damage roll cards: the margin of a hit or miss, the power's keywords, the modifiers that made up the roll and damage grouped by type.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "authors": [
     {
       "name": "Sigiller",

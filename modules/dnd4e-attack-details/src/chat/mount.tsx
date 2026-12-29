@@ -18,6 +18,7 @@ import {
   TYPED_CLASS,
 } from "./AttackCard.styles.js";
 import { DamageCard, type DamageHosts } from "./DamageCard.js";
+import { HpUndoGlobalStyles } from "../hp/HpUndo.styles.js";
 import type { DamageCardView, DamageTypesView } from "./damage-view.js";
 import type { CardView, ModifierView } from "./view.js";
 
@@ -40,7 +41,12 @@ export function mountGlobalStyles(): void {
   const host = createHost("div", "dad-global-styles");
   host.hidden = true;
   document.body.append(host);
-  createRoot(host).render(<AttackCardGlobalStyles />);
+  createRoot(host).render(
+    <>
+      <AttackCardGlobalStyles />
+      <HpUndoGlobalStyles />
+    </>
+  );
 }
 
 /** Wrap each term of the sum a formula span shows in a span of its own; null if it is not a sum of `count` terms. */
