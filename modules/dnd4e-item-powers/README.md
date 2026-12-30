@@ -35,9 +35,27 @@ Powers stay ordinary power items on the actor; nothing is restructured. A power 
 a link made on the item sheet (flag `dnd4e-item-powers.item`), the system's own link (`flags.dnd4e.originItem`), or its
 name (`<Item> Power - Daily|Encounter|At-Will|Consumable`, ignoring "(Level N)" and "+N").
 
+## Install
+
+Manifest URL:
+
+```
+https://github.com/Sigiller/dnd4e-emporium/releases/download/dnd4e-item-powers-latest/module.json
+```
+
 ## Development
 
+This module lives in the [dnd4e-emporium](https://github.com/Sigiller/dnd4e-emporium) monorepo. Run `npm ci` at the
+repository root, then from this folder:
+
 ```bash
-npm ci
-npm run check   # lint + typecheck + tests + build
+npm run check      # lint + typecheck + tests + build
+npm run dev        # rebuild dist/ on change
 ```
+
+After a rebuild, hard-reload the Foundry tab: module scripts are cached by version.
+
+## Releases
+
+Bump `version` in `module.json` and `package.json` together, then push the tag `dnd4e-item-powers-vX.Y.Z`. The
+monorepo release workflow builds `module.zip` and `module.json` and updates the manifest URL above.
