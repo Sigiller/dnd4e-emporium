@@ -1,0 +1,8 @@
+node_modules/
+dist/
+staging/
+docs/
+e2e/reports/
+*.log
+.DS_Store
+.claude

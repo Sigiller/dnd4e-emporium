@@ -1,0 +1,121 @@
+{
+  "dnd4e-party-sheet": {
+    "settings": {
+      "partyFolderName": {
+        "name": "Party Folder Name",
+        "hint": "Actor folder name that represents the party (sheet icon appears on this folder)."
+      },
+      "allowPlayerStashCurrency": {
+        "name": "Players Can Edit Stash Currency",
+        "hint": "When enabled, active players can add and subtract currency on the Stash tab. When disabled, only the GM can change stash currency."
+      },
+      "stashChatLog": {
+        "name": "Post Stash Actions to Chat",
+        "hint": "When enabled, currency and item changes on the Party Stash tab are posted as public chat messages."
+      }
+    },
+    "sheet": {
+      "title": "Party Sheet",
+      "partyLevel": "Party Level",
+      "partyName": "Party Name",
+      "emblem": "Party Emblem",
+      "tabs": {
+        "overview": "Overview",
+        "stash": "Stash",
+        "label": "Party sheet sections"
+      },
+      "skills": {
+        "title": "Skills"
+      },
+      "languages": {
+        "title": "Languages",
+        "spoken": "Spoken",
+        "script": "Script"
+      },
+      "skillsLanguages": {
+        "title": "Skills & Languages",
+        "collapse": "Collapse",
+        "expand": "Expand"
+      },
+      "members": {
+        "title": "Party Members",
+        "openActorSheet": "Open character sheet",
+        "openActorSheetInventory": "Open character sheet (Inventory tab)",
+      "moreIcons": "{count} more",
+      "effectTooltip": {
+        "hp": "Hit points",
+        "hpStarting": "Hit points at 1st level",
+        "hpPerLevel": "Hit points per level",
+        "initiative": "Initiative",
+        "healingSurges": "Healing surges",
+        "surgeValue": "Surge value",
+        "savingThrows": "Saving throws",
+        "deathSaves": "Death saves",
+        "encumbrance": "Carrying capacity",
+        "resist": "Resist",
+        "vulnerable": "Vulnerable",
+        "range": "range",
+        "damage": "Damage",
+        "attack": "Attack",
+        "allPowers": "all powers",
+        "rangedBasic": "ranged basic",
+        "meleeBasic": "melee basic",
+        "ongoing": "Ongoing",
+        "source": "Source",
+        "duration": "Duration",
+        "disabled": "disabled",
+        "atLeast": "at least",
+        "atMost": "at most",
+        "bonusFeat": "feat",
+        "bonusItem": "item",
+        "bonusRace": "racial",
+        "bonusPower": "power",
+        "bonusEnhancement": "enhancement",
+        "bonusUntyped": "untyped"
+      }
+      },
+      "stash": {
+        "partyTotal": "Party Total",
+        "partyStash": "Party Stash",
+        "load": "Load",
+        "wealth": "Wealth",
+        "deleteBlocked": "The Party Stash actor cannot be deleted. Manage items through the Party Sheet Stash tab.",
+        "transferQuantity": {
+          "title": "Transfer Items",
+          "hint": "{name} — how many do you want to transfer? (maximum {max})",
+          "label": "Quantity",
+          "confirm": "Transfer",
+          "invalid": "Enter a whole number from 1 to {max}."
+        },
+        "currency": {
+          "addTitle": "Add to Stash",
+          "subtractTitle": "Subtract from Stash",
+          "subtractByGp": "Subtract by total GP value (sum of fields below; uses cheapest coins first)",
+          "confirm": "Apply",
+          "insufficientFunds": "The stash does not have enough funds for this subtraction."
+        },
+        "notInitialized": "The party stash is not ready yet. Ask your GM to open the Party Sheet once so it can be set up.",
+        "chatLog": {
+          "currencyAdded": "<p><strong>{player}</strong> ({character}) added to Party Stash: {details}</p>",
+          "currencyAddedNoCharacter": "<p><strong>{player}</strong> added to Party Stash: {details}</p>",
+          "currencyRemoved": "<p><strong>{player}</strong> ({character}) removed from Party Stash: {details}</p>",
+          "currencyRemovedNoCharacter": "<p><strong>{player}</strong> removed from Party Stash: {details}</p>",
+          "currencyRemovedByGp": "<p><strong>{player}</strong> ({character}) removed currency worth {gp} gp from Party Stash</p>",
+          "currencyRemovedByGpNoCharacter": "<p><strong>{player}</strong> removed currency worth {gp} gp from Party Stash</p>",
+          "itemDepositedFromInventory": "<p><strong>{player}</strong> ({character}) deposited {item} from inventory into Party Stash</p>",
+          "itemAddedFromCompendium": "<p><strong>{player}</strong> ({character}) added {item} to Party Stash from compendium {source}</p>",
+          "itemAddedFromCompendiumNoCharacter": "<p><strong>{player}</strong> added {item} to Party Stash from compendium {source}</p>",
+          "itemAddedFromItemsDirectory": "<p><strong>{player}</strong> ({character}) added {item} to Party Stash from the Items Directory</p>",
+          "itemAddedFromItemsDirectoryNoCharacter": "<p><strong>{player}</strong> added {item} to Party Stash from the Items Directory</p>",
+          "itemsDirectory": "Items Directory",
+          "itemDeposited": "<p><strong>{player}</strong> ({character}) deposited {item} into Party Stash</p>",
+          "itemWithdrawn": "<p><strong>{player}</strong> ({character}) took {item} from Party Stash</p>",
+          "itemDeleted": "<p><strong>{player}</strong> ({character}) removed {item} from Party Stash</p>",
+          "itemDeletedNoCharacter": "<p><strong>{player}</strong> removed {item} from Party Stash</p>"
+        }
+      },
+      "openSheet": "Open Party Sheet",
+      "noPartyFolder": "No actor folder named \"{name}\" was found. Create an Actor folder with that exact name (default: Party) or change the module setting."
+    }
+  }
+}
