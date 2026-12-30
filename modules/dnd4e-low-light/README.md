@@ -2,14 +2,14 @@
 
 Foundry VTT **14** module for **dnd4e**: 4e low-light vision, correct automatic concealment in poor light, light levels that follow the scene darkness, creatures that are known but unseen shown as dark smoke you can target, and sneaking with Stealth checked against each enemy's passive Perception. No system files are changed.
 
-Repository: https://github.com/Sigiller/dnd4e-low-light
+Repository: https://github.com/Sigiller/dnd4e-emporium/tree/main/modules/dnd4e-low-light
 
 ## Install
 
-Manifest URL (always use **latest** for updates):
+Manifest URL:
 
 ```
-https://github.com/Sigiller/dnd4e-low-light/releases/latest/download/module.json
+https://github.com/Sigiller/dnd4e-emporium/releases/download/dnd4e-low-light-latest/module.json
 ```
 
 Requires the **dnd4e** system 0.9.3 or later. All features are world settings and can be turned off one by one.
@@ -62,23 +62,17 @@ The roll card is whispered to the GM and the sneaker's owners. Its owner or the 
 
 ## Development
 
-- Install the module under `Data/modules/dnd4e-low-light` (or symlink this repo there).
+This module lives in the [dnd4e-emporium](https://github.com/Sigiller/dnd4e-emporium) monorepo. Run `npm ci` at the
+repository root, then from this folder:
 
 ```bash
-cd Data/modules/dnd4e-low-light
-npm install
-npm run build      # outputs dist/main.js
-npm run dev        # watch mode
-npm test
-npm run check      # lint + typecheck + test + build
+npm run check      # lint + typecheck + tests + build
+npm run dev        # rebuild dist/ on change
 ```
 
 Logic lives in pure functions under `src/` (`concealment.ts`, `light-level.ts`, `presence.ts`, `sneak.ts`, `sneak-card.ts`) with tests in `tests/`; the Foundry adapters (`*-hook.ts`, `*-patch.ts`, `*-canvas.ts`, `vision.ts`) only gather canvas state and apply the results.
 
-## Versioning
-
-The **`version`** field in **`module.json`** is what Foundry reads. Root **`package.json`** mirrors the same semver for tooling. Bump both together before tagging a release.
-
 ## Releases
 
-Tag a commit with **`v*.*.*`** (e.g. `v0.1.0`). The tag **must** match `version` in `module.json` (without the leading `v`). The [Release workflow](.github/workflows/release.yml) builds `module.zip` (top-level folder `dnd4e-low-light/`) and uploads **`module.json`** + **`module.zip`** to the GitHub Release, with `manifest` pointing at the latest release and `download` at that tag's zip.
+Bump `version` in `module.json` and `package.json` together, then push the tag `dnd4e-low-light-vX.Y.Z`. The
+monorepo release workflow builds `module.zip` and `module.json` and updates the manifest URL above.
