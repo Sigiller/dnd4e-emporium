@@ -7,7 +7,8 @@
   "exports": {
     "./vite": "./config/vite.js",
     "./eslint": "./config/eslint.js",
-    "./i18n": "./src/i18n.ts"
+    "./i18n": "./src/i18n.ts",
+    "./react/app": "./src/react/app.ts"
   },
   "scripts": {
     "lint": "eslint .",

@@ -1,3 +1,5 @@
+import { ReactApplicationV2 } from "@sigiller/foundry-kit/react/app";
+import type { ReactNode } from "react";
 import { MODULE_ID } from "../constants.js";
 import { getPartyFlags, resolvePartyContext, updatePartyFlags } from "../party/party-store.js";
 import { buildPartySnapshot } from "../party/party-data.js";
@@ -7,16 +9,15 @@ import { getPartyFolderName } from "../settings.js";
 import { canEditStash, canEditStashCurrency } from "../party/stash-permissions.js";
 import { readRitualcomp, readStashCurrency, requireActorId } from "../types/dnd4e.js";
 import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
-import { mountPartySheet, unmountPartySheet } from "./mount.js";
+import { partySheetNode } from "./mount.js";
 import type { PartySheetProps } from "./PartySheetRoot.js";
-
-const { ApplicationV2 } = foundry.applications.api;
 
 let activeSheet: PartySheetApp | null = null;
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let openInFlight: Promise<void> | null = null;
 
-export class PartySheetApp extends ApplicationV2 {
+export class PartySheetApp extends ReactApplicationV2 {
+  protected readonly rootClass = "party-sheet-react-root";
   folderId: string;
   #props: PartySheetProps | null = null;
 
@@ -93,30 +94,15 @@ export class PartySheetApp extends ApplicationV2 {
     return this.#buildProps();
   }
 
-  protected override async _renderHTML(_context: object, _options: unknown): Promise<HTMLElement> {
-    const root = document.createElement("div");
-    root.className = "party-sheet-react-root";
-    return root;
-  }
-
-  protected override async _replaceHTML(
-    result: HTMLElement,
-    content: HTMLElement,
-    _options: unknown
-  ): Promise<void> {
-    const existing = content.querySelector(":scope > .party-sheet-react-root");
-    if (existing instanceof HTMLElement) return;
-    content.replaceChildren(result);
+  protected renderReact(): ReactNode {
+    return this.#props ? partySheetNode(this.#props) : null;
   }
 
   /** Re-render React tree only — keeps tab/UI state, does not replace the DOM host. */
   async refreshData(): Promise<void> {
     if (!this.rendered) return;
-    const props = await this.#buildProps();
-    const root = this.element?.querySelector(".party-sheet-react-root");
-    if (root instanceof HTMLElement) {
-      mountPartySheet(root, props);
-    }
+    await this.#buildProps();
+    this.rerender();
     this.#updateWindowTitle();
   }
 
@@ -144,21 +130,14 @@ export class PartySheetApp extends ApplicationV2 {
     return super.render(options);
   }
 
-  protected override async _onRender(_context: object, options: unknown): Promise<void> {
-    // @ts-expect-error ApplicationV2._onRender accepts DeepPartial render options at runtime.
-    await super._onRender(_context, options);
-    const props = this.#props ?? (await this.#buildProps());
-    const root = this.element?.querySelector(".party-sheet-react-root");
-    if (root instanceof HTMLElement) {
-      mountPartySheet(root, props);
-    }
+  protected override async _onRender(context: object, options: unknown): Promise<void> {
+    // _prepareContext builds the props before every render; build them here only if it did not run.
+    if (!this.#props) await this.#buildProps();
+    await super._onRender(context, options);
   }
 
-  protected override async _onClose(options: unknown): Promise<void> {
-    unmountPartySheet(this.element ?? undefined);
+  protected override onCloseReact(): void {
     if (activeSheet === this) activeSheet = null;
-    // @ts-expect-error ApplicationV2._onClose accepts DeepPartial render options at runtime.
-    await super._onClose(options);
   }
 }
 

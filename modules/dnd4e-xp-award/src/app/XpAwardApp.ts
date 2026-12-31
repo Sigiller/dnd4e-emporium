@@ -1,31 +1,12 @@
+import { ReactApplicationV2, singletonOpener } from "@sigiller/foundry-kit/react/app";
+import type { ReactNode } from "react";
 import { MODULE_ID } from "../constants.js";
 import { isIndividualXpEnabled } from "../settings.js";
-import {
-  buildXpAwardState,
-  getCombatTokenImages,
-  type XpAwardMode,
-} from "../xp/combat-context.js";
-import { mountXpAward, unmountXpAward } from "./mount.js";
+import { buildXpAwardState, getCombatTokenImages, type XpAwardMode } from "../xp/combat-context.js";
+import { xpAwardNode } from "./mount.js";
 
-const { ApplicationV2 } = foundry.applications.api;
-
-let activeApp: XpAwardApp | null = null;
-
-function measureDialogHeight(app: XpAwardApp): number {
-  const element = app.element;
-  if (element == null) return 400;
-
-  const windowContent = element.querySelector(".window-content");
-  const inner = element.querySelector(".xp-award-inner");
-  if (!(windowContent instanceof HTMLElement) || !(inner instanceof HTMLElement)) {
-    return 400;
-  }
-
-  const frameHeight = element.clientHeight - windowContent.clientHeight;
-  return frameHeight + inner.scrollHeight;
-}
-
-export class XpAwardApp extends ApplicationV2 {
+export class XpAwardApp extends ReactApplicationV2 {
+  protected readonly rootClass = "xp-award-react-root";
   #combat?: Combat.Implementation;
   #mode: XpAwardMode;
 
@@ -53,81 +34,34 @@ export class XpAwardApp extends ApplicationV2 {
     return {};
   }
 
-  protected override async _renderHTML(_context: object, _options: unknown): Promise<HTMLElement> {
-    const root = document.createElement("div");
-    root.className = "xp-award-react-root";
-    return root;
-  }
-
-  protected override async _replaceHTML(
-    result: HTMLElement,
-    content: HTMLElement,
-    _options: unknown
-  ): Promise<void> {
-    const existing = content.querySelector(":scope > .xp-award-react-root");
-    if (existing instanceof HTMLElement) return;
-    content.replaceChildren(result);
-  }
-
-  protected override async _onRender(_context: object, options: unknown): Promise<void> {
-    // fvtt-types merges ApplicationV2 render options on the class, not as an importable alias here.
-    // @ts-expect-error ApplicationV2._onRender accepts DeepPartial render options at runtime.
-    await super._onRender(_context, options);
-    const root = this.element?.querySelector(".xp-award-react-root");
-    if (!(root instanceof HTMLElement)) return;
-
-    const initialState = buildXpAwardState({
-      combat: this.#combat,
+  protected renderReact(): ReactNode {
+    return xpAwardNode({
+      initialState: buildXpAwardState({ combat: this.#combat, mode: this.#mode }),
+      individualXp: isIndividualXpEnabled(),
       mode: this.#mode,
-    });
-    const tokenImages = this.#combat ? getCombatTokenImages(this.#combat) : undefined;
-
-    const individualXp = isIndividualXpEnabled();
-
-    mountXpAward(root, {
-      initialState,
-      individualXp,
-      mode: this.#mode,
-      tokenImages,
+      tokenImages: this.#combat ? getCombatTokenImages(this.#combat) : undefined,
       onClose: () => {
         void this.close();
       },
-      onLayoutChange: () => {
-        void this.fitToContent();
-      },
-    });
-
-    requestAnimationFrame(() => {
-      void this.fitToContent();
+      onLayoutChange: this.#fit,
     });
   }
 
-  async fitToContent(): Promise<void> {
-    this.setPosition({ height: measureDialogHeight(this) });
+  protected override async _onRender(context: object, options: unknown): Promise<void> {
+    await super._onRender(context, options);
+    requestAnimationFrame(this.#fit);
   }
 
-  protected override async _onClose(options: unknown): Promise<void> {
-    unmountXpAward();
-    if (activeApp === this) activeApp = null;
-    // @ts-expect-error ApplicationV2._onClose accepts DeepPartial render options at runtime.
-    await super._onClose(options);
-  }
+  #fit = (): void => {
+    this.fitToContent(".xp-award-inner", 400);
+  };
 }
 
-export async function openXpAwardDialog(options?: {
-  combat?: Combat.Implementation;
-  mode?: XpAwardMode;
-}): Promise<void> {
+const openXpAwardApp = singletonOpener((combat: Combat.Implementation | undefined, mode: XpAwardMode) => new XpAwardApp({ combat, mode }));
+
+export async function openXpAwardDialog(options?: { combat?: Combat.Implementation; mode?: XpAwardMode }): Promise<void> {
   if (game.system?.id !== "dnd4e") return;
   if (!game.user?.isGM) return;
-
   const mode = options?.mode ?? (options?.combat ? "auto" : "manual");
-
-  if (activeApp?.rendered) {
-    activeApp.bringToFront();
-    return;
-  }
-
-  activeApp = new XpAwardApp({ combat: options?.combat, mode });
-  await activeApp.render(true);
+  await openXpAwardApp(options?.combat, mode);
 }

@@ -1,3 +1,5 @@
+import { ReactApplicationV2, singletonOpener } from "@sigiller/foundry-kit/react/app";
+import type { ReactNode } from "react";
 import { MODULE_ID } from "../constants.js";
 import { localize } from "@sigiller/foundry-kit/i18n";
 import { openLootbox, currentOdds } from "../open/open-box.js";
@@ -8,20 +10,9 @@ import { buildLootboxTables } from "../tables/build-tables.js";
 import { findLootboxTables } from "../tables/registry.js";
 import { readActorLevel, readActorPurse } from "../types/dnd4e.js";
 import type { BuyerOption, LootboxController } from "./controller.js";
-import { mountLootbox, unmountLootbox } from "./mount.js";
+import { lootboxNode } from "./mount.js";
 
-const { ApplicationV2, DialogV2 } = foundry.applications.api;
-
-let activeApp: LootboxApp | null = null;
-
-function measureDialogHeight(app: LootboxApp): number {
-  const element = app.element;
-  const windowContent = element.querySelector(".window-content");
-  const inner = element.querySelector(".lootbox-inner");
-  if (!(windowContent instanceof HTMLElement) || !(inner instanceof HTMLElement)) return 420;
-  const frameHeight = element.offsetHeight - windowContent.clientHeight;
-  return frameHeight + inner.scrollHeight;
-}
+const { DialogV2 } = foundry.applications.api;
 
 function buyers(): BuyerOption[] {
   return getPartyMembers().flatMap((actor) =>
@@ -54,7 +45,8 @@ const controller: LootboxController = {
     ),
 };
 
-export class LootboxApp extends ApplicationV2 {
+export class LootboxApp extends ReactApplicationV2 {
+  protected readonly rootClass = "lootbox-react-root";
   #initialLevel: number;
   #stopListening: (() => void) | null = null;
 
@@ -81,29 +73,8 @@ export class LootboxApp extends ApplicationV2 {
     return {};
   }
 
-  protected override async _renderHTML(_context: object, _options: unknown): Promise<HTMLElement> {
-    const root = document.createElement("div");
-    root.className = "lootbox-react-root";
-    return root;
-  }
-
-  protected override async _replaceHTML(result: HTMLElement, content: HTMLElement, _options: unknown): Promise<void> {
-    if (content.querySelector(":scope > .lootbox-react-root") instanceof HTMLElement) return;
-    content.replaceChildren(result);
-  }
-
-  protected override async _onRender(context: object, options: unknown): Promise<void> {
-    // @ts-expect-error ApplicationV2._onRender accepts DeepPartial render options at runtime.
-    await super._onRender(context, options);
-    this.#stopListening ??= onLootboxConfigChange(() => this.#mount());
-    this.#mount();
-    requestAnimationFrame(() => void this.fitToContent());
-  }
-
-  #mount(): void {
-    const root = this.element.querySelector(".lootbox-react-root");
-    if (!(root instanceof HTMLElement)) return;
-    mountLootbox(root, {
+  protected renderReact(): ReactNode {
+    return lootboxNode({
       controller,
       config: getLootboxConfig(),
       initialLevel: this.#initialLevel,
@@ -111,31 +82,28 @@ export class LootboxApp extends ApplicationV2 {
     });
   }
 
-  /** Stable callback so the React effect that fits the window does not rerun on every render. */
-  #fit = (): void => {
-    void this.fitToContent();
-  };
-
-  async fitToContent(): Promise<void> {
-    this.setPosition({ height: measureDialogHeight(this) });
+  protected override async _onRender(context: object, options: unknown): Promise<void> {
+    this.#stopListening ??= onLootboxConfigChange(() => {
+      this.rerender();
+    });
+    await super._onRender(context, options);
+    requestAnimationFrame(this.#fit);
   }
 
-  protected override async _onClose(options: unknown): Promise<void> {
+  /** Stable callback so the React effect that fits the window does not rerun on every render. */
+  #fit = (): void => {
+    this.fitToContent(".lootbox-inner", 420);
+  };
+
+  protected override onCloseReact(): void {
     this.#stopListening?.();
     this.#stopListening = null;
-    unmountLootbox();
-    if (activeApp === this) activeApp = null;
-    // @ts-expect-error ApplicationV2._onClose accepts DeepPartial render options at runtime.
-    await super._onClose(options);
   }
 }
 
+const openLootboxApp = singletonOpener((level: number) => new LootboxApp(level));
+
 export async function openLootboxDialog(options?: { level?: number }): Promise<void> {
   if (game.system?.id !== "dnd4e" || !game.user?.isGM) return;
-  if (activeApp?.rendered) {
-    activeApp.bringToFront();
-    return;
-  }
-  activeApp = new LootboxApp(options?.level ?? partyLevel());
-  await activeApp.render(true);
+  await openLootboxApp(options?.level ?? partyLevel());
 }
