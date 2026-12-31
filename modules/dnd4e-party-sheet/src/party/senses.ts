@@ -1,4 +1,5 @@
-import { type Dnd4eActorSenses, type Dnd4eConfigLabelEntry } from "../types/dnd4e.js";
+import { type Dnd4eConfigLabelEntry } from "@sigiller/foundry-kit/dnd4e";
+import { type Dnd4eActorSenses } from "../types/dnd4e.js";
 
 /** `system.senses.basic` value for the default sight mode. */
 export const BASIC_SIGHT_NORMAL = "nv";

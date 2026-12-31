@@ -1,5 +1,5 @@
 import { DEFAULT_PARTY_FOLDER_NAME, PARTY_SHEET_FOLDER_SETTING, PARTY_SHEET_MODULE_ID } from "../constants.js";
-import { isPlayerCharacter } from "../types/dnd4e.js";
+import { isPlayerCharacter } from "@sigiller/foundry-kit/dnd4e";
 
 function partyFolderName(): string {
   if (game.modules?.get(PARTY_SHEET_MODULE_ID)?.active) {

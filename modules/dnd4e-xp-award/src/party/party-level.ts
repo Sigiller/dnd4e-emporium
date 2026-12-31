@@ -1,4 +1,4 @@
-import { readActorLevel } from "../types/dnd4e.js";
+import { readActorLevel } from "@sigiller/foundry-kit/dnd4e";
 import { getPartyMembers } from "./party-members.js";
 
 export { readActorLevel };

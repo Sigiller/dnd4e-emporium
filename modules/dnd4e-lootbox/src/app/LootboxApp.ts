@@ -8,7 +8,8 @@ import { getChatVisibility, getLootboxConfig, onLootboxConfigChange } from "../s
 import { purseGoldValue } from "../purse.js";
 import { buildLootboxTables } from "../tables/build-tables.js";
 import { findLootboxTables } from "../tables/registry.js";
-import { readActorLevel, readActorPurse } from "../types/dnd4e.js";
+import { readActorLevel } from "@sigiller/foundry-kit/dnd4e";
+import { readActorPurse } from "../types/dnd4e.js";
 import type { BuyerOption, LootboxController } from "./controller.js";
 import { lootboxNode } from "./mount.js";
 

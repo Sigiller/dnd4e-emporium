@@ -10,13 +10,12 @@ import {
   effectTooltipHtml,
 } from "./effect-tooltip.js";
 import { currencyToGp } from "./wealth.js";
+import { readActorLevel, requireActorId } from "@sigiller/foundry-kit/dnd4e";
 import {
   getDnd4eEffectExtras,
   getDnd4eEffectSystem,
   getDnd4eSystem,
-  readActorLevel,
   readItemDescription,
-  requireActorId,
 } from "../types/dnd4e.js";
 import { localize } from "@sigiller/foundry-kit/i18n";
 

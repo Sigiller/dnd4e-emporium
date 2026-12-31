@@ -11,7 +11,8 @@
  *    on ready.
  * 3. NPC saves roll automatically with the actor's own save bonuses; player characters keep the save dialog.
  */
-import { getEffectSystem, isPlayerCharacterType, type Dnd4eActor, type Dnd4eActorMethods } from "./types/dnd4e.js";
+import { isPlayerCharacterType } from "@sigiller/foundry-kit/dnd4e";
+import { getEffectSystem, type Dnd4eActor, type Dnd4eActorMethods } from "./types/dnd4e.js";
 
 interface RefreshContext extends Record<string, unknown> {
   effect?: string;

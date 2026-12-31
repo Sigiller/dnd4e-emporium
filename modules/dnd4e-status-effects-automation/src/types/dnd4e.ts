@@ -75,15 +75,9 @@ export interface Dnd4eGlobal {
   };
 }
 
-const PC_TYPE = "Player Character";
-
 /** Single documented cast point for dnd4e ActiveEffect system data. */
 export function getEffectSystem(effect: ActiveEffect.Implementation): Dnd4eEffectSystem {
   return effect.system as unknown as Dnd4eEffectSystem;
-}
-
-export function isPlayerCharacterType(actorType: string): boolean {
-  return actorType === PC_TYPE;
 }
 
 /** CONFIG.statusEffects typed as the dnd4e entries it holds (an array proxy also keyed by status id). */

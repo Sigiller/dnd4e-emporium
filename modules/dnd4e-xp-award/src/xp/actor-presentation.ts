@@ -1,10 +1,5 @@
-import {
-  getDnd4eSystem,
-  isPlayerCharacter,
-  localizeDnd4eConfigLabel,
-  readActorXp,
-  requireActorId,
-} from "../types/dnd4e.js";
+import { isPlayerCharacter, localizeDnd4eConfigLabel, requireActorId } from "@sigiller/foundry-kit/dnd4e";
+import { getDnd4eSystem, readActorXp } from "../types/dnd4e.js";
 import { createEnemyEntry, type XpEntry } from "./xp-calculator.js";
 
 export interface ActorPresentation {

@@ -7,7 +7,8 @@ import { prepareInventorySections, computeStashLoad } from "../party/inventory-p
 import { currencyToGp, roundGp } from "../party/wealth.js";
 import { getPartyFolderName } from "../settings.js";
 import { canEditStash, canEditStashCurrency } from "../party/stash-permissions.js";
-import { readRitualcomp, readStashCurrency, requireActorId } from "../types/dnd4e.js";
+import { requireActorId } from "@sigiller/foundry-kit/dnd4e";
+import { readRitualcomp, readStashCurrency } from "../types/dnd4e.js";
 import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { partySheetNode } from "./mount.js";
 import type { PartySheetProps } from "./PartySheetRoot.js";

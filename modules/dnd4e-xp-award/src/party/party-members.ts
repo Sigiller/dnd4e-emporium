@@ -1,5 +1,5 @@
 import { getPartyFolderName } from "../settings.js";
-import { isPlayerCharacter } from "../types/dnd4e.js";
+import { isPlayerCharacter } from "@sigiller/foundry-kit/dnd4e";
 
 function isPlayerOrTrustedUser(user: User.Implementation): boolean {
   // Include offline players — XP awards go to the whole party, not only users currently connected.

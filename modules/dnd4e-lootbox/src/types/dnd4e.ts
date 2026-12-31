@@ -1,23 +1,12 @@
 import { normalizePurse, type Purse } from "../purse.js";
 
 interface Dnd4eActorSystem {
-  details?: { level?: unknown };
   currency?: Partial<Record<string, unknown>>;
 }
-
-const PC_TYPE = "Player Character";
 
 /** Single documented cast point for dnd4e actor system data. */
 function getDnd4eSystem(actor: Actor.Implementation): Dnd4eActorSystem {
   return actor.system as Dnd4eActorSystem;
-}
-
-export function isPlayerCharacter(actor: Actor.Implementation): boolean {
-  return String(actor.type) === PC_TYPE;
-}
-
-export function readActorLevel(actor: Actor.Implementation): number {
-  return Number(getDnd4eSystem(actor).details?.level) || 1;
 }
 
 export function readActorPurse(actor: Actor.Implementation): Purse {

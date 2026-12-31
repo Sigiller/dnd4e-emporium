@@ -1,6 +1,6 @@
 import { getPartyFolder } from "./party-store.js";
 import { isStashActor } from "./stash-actor.js";
-import { isPlayerCharacter } from "../types/dnd4e.js";
+import { isPlayerCharacter } from "@sigiller/foundry-kit/dnd4e";
 
 function isPlayerOrTrustedUser(user: User.Implementation): boolean {
   if (!user.active || user.isGM) return false;

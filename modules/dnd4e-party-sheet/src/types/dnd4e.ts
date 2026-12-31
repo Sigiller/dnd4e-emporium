@@ -1,7 +1,3 @@
-export interface Dnd4eConfigLabelEntry {
-  label?: string;
-}
-
 export interface Dnd4eActorDetails {
   level?: number;
   race?: string;
@@ -48,20 +44,9 @@ export interface Dnd4eActorSystem {
 
 export type CurrencyRecord = Record<string, number>;
 
-const PC_TYPE = "Player Character";
-
 /** Single documented cast point for dnd4e actor system data. */
 export function getDnd4eSystem(actor: Actor.Implementation): Dnd4eActorSystem {
   return actor.system as Dnd4eActorSystem;
-}
-
-export function isPlayerCharacter(actor: Actor.Implementation): boolean {
-  return String(actor.type) === PC_TYPE;
-}
-
-export function readActorLevel(actor: Actor.Implementation): number {
-  const level = getDnd4eSystem(actor).details?.level;
-  return Number(level) || 1;
 }
 
 export function readStashCurrency(actor: Actor.Implementation): CurrencyRecord {
@@ -70,19 +55,6 @@ export function readStashCurrency(actor: Actor.Implementation): CurrencyRecord {
 
 export function readRitualcomp(actor: Actor.Implementation): CurrencyRecord {
   return getDnd4eSystem(actor).ritualcomp ?? {};
-}
-
-export function localizeDnd4eConfigLabel(
-  config: Record<string, Dnd4eConfigLabelEntry> | undefined,
-  key: string | undefined
-): string {
-  if (!key || !config?.[key]?.label) return "";
-  return game.i18n?.localize(config[key].label) ?? config[key].label;
-}
-
-export function requireActorId(actor: Actor.Implementation): string {
-  if (!actor.id) throw new Error(`Actor "${actor.name}" is missing an id`);
-  return actor.id;
 }
 
 export interface Dnd4eItemSystem {

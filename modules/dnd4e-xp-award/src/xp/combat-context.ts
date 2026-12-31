@@ -1,5 +1,5 @@
 import { getPartyMembers, isPartyMember } from "../party/party-members.js";
-import { requireActorId } from "../types/dnd4e.js";
+import { requireActorId } from "@sigiller/foundry-kit/dnd4e";
 import { createEnemyEntryFromActor } from "./actor-presentation.js";
 import { groupEnemyEntries } from "./enemy-groups.js";
 import { resolvePolymorphedActor } from "./actor-xp.js";
