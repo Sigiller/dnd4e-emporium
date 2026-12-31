@@ -1,4 +1,4 @@
-import { MODULE_ID, PARTY_SHEET_FOLDER_SETTING, PARTY_SHEET_MODULE_ID } from "./constants.js";
+import { MODULE_ID } from "./constants.js";
 import { localize } from "@sigiller/foundry-kit/i18n";
 
 export const SETTING_SHOW_ON_COMBAT_END = "showOnCombatEnd";
@@ -42,11 +42,7 @@ export function isIndividualXpEnabled(): boolean {
   return Boolean(game.settings?.get(MODULE_ID, SETTING_INDIVIDUAL_XP));
 }
 
-export function getPartyFolderName(): string {
-  const partySheet = game.modules?.get(PARTY_SHEET_MODULE_ID);
-  if (partySheet?.active) {
-    const name = game.settings?.get(PARTY_SHEET_MODULE_ID, PARTY_SHEET_FOLDER_SETTING);
-    if (typeof name === "string" && name.trim()) return name;
-  }
+/** This module's party folder name; the dnd4e-party-sheet setting takes precedence (see getPartyFolder). */
+export function getOwnPartyFolderName(): string {
   return String(game.settings?.get(MODULE_ID, SETTING_PARTY_FOLDER_NAME) ?? "Party");
 }

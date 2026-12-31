@@ -1,8 +1,8 @@
 import { FLAG_SCOPE, type PartyFolderFlags, type StashActorFlags } from "../constants.js";
 import { localize } from "@sigiller/foundry-kit/i18n";
 import { requireActorId } from "@sigiller/foundry-kit/dnd4e";
+import { getActorFolderId } from "@sigiller/foundry-kit/dnd4e/party";
 import { getGameActors } from "../types/dnd4e.js";
-import { getActorFolderId } from "./party-members.js";
 export function isStashActor(actor: Actor.Implementation): boolean {
   return Boolean((actor.flags?.[FLAG_SCOPE] as StashActorFlags | undefined)?.isStash);
 }

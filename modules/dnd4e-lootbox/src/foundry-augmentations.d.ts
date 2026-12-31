@@ -40,7 +40,6 @@ declare module "fvtt-types/configuration" {
   export interface SettingConfig {
     "dnd4e-lootbox.config": LootboxConfig;
     "dnd4e-lootbox.chatVisibility": ChatVisibility;
-    "dnd4e-party-sheet.partyFolderName": string;
   }
 
   export interface FlagConfig {

@@ -9,6 +9,7 @@
     "./eslint": "./config/eslint.js",
     "./i18n": "./src/i18n.ts",
     "./dnd4e": "./src/dnd4e.ts",
+    "./dnd4e/party": "./src/dnd4e/party.ts",
     "./react/app": "./src/react/app.ts",
     "./react/core-ui": "./src/react/core-ui.ts",
     "./styles/fox4e": "./src/styles/fox4e.ts"

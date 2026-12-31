@@ -6,6 +6,7 @@ import {
   type StashActorFlags,
 } from "../constants.js";
 import { localize } from "@sigiller/foundry-kit/i18n";
+import { findPartyFolder } from "@sigiller/foundry-kit/dnd4e/party";
 import {
   createActorDocuments,
   getGameActors,
@@ -20,11 +21,7 @@ function isGmUser(): boolean {
 }
 
 export function getPartyFolder(): Folder.Implementation | undefined {
-  const name = getPartyFolderName().trim().toLowerCase();
-  if (!name) return undefined;
-  return game.folders?.find(
-    (f) => f.type === "Actor" && f.name.trim().toLowerCase() === name
-  );
+  return findPartyFolder(getPartyFolderName());
 }
 
 export function getPartyFlags(folder: Folder.Implementation): PartyFolderFlags {

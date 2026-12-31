@@ -48,7 +48,6 @@ declare module "fvtt-types/configuration" {
     "dnd4e-xp-award.showOnCombatEnd": boolean;
     "dnd4e-xp-award.individualXp": boolean;
     "dnd4e-xp-award.partyFolderName": string;
-    "dnd4e-party-sheet.partyFolderName": string;
   }
 
   export interface FlagConfig {
