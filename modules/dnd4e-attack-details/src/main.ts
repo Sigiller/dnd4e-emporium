@@ -1,6 +1,6 @@
 import { registerAttackCapture } from "./attack/capture.js";
 import { registerDamageCapture } from "./damage/capture.js";
-import { mountGlobalStyles } from "./chat/mount.js";
+import { mountSessionStyles } from "./chat/mount.js";
 import { registerAttackCardRendering } from "./chat/render.js";
 import { MODULE_ID } from "./constants.js";
 import { registerTargetTabs } from "./dialog/mount.js";
@@ -15,7 +15,7 @@ Hooks.once("init", () => {
     return;
   }
   registerSettings();
-  mountGlobalStyles();
+  mountSessionStyles();
   registerAttackCapture();
   registerDamageCapture();
   registerAttackCardRendering();

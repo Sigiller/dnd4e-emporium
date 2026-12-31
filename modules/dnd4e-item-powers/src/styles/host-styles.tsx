@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { mountGlobalStyles } from "@sigiller/foundry-kit/react/core-ui";
 import { createGlobalStyle } from "styled-components";
 import { CHAT_HOST_CLASS } from "../chat/mount.js";
 import { IMAGE_HOST_CLASS } from "../inventory/mount.js";
@@ -32,11 +32,8 @@ const GlobalHostStyles = createGlobalStyle`
 `;
 
 export const HostStyles = {
-  /** Mount the global rules once, from a root of their own. */
+  /** Mount the global rules once for the session. */
   mount(): void {
-    const container = document.createElement("div");
-    container.hidden = true;
-    document.body.append(container);
-    createRoot(container).render(<GlobalHostStyles />);
+    mountGlobalStyles(<GlobalHostStyles />, "dip-global-styles");
   },
 };

@@ -1,5 +1,6 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
+import { mountGlobalStyles } from "@sigiller/foundry-kit/react/core-ui";
 import { ThemeProvider } from "styled-components";
 import { schemeForTextColour } from "../styles/scheme.js";
 import { attackDetailsTheme, inkVariable, tintVariable } from "../styles/theme.js";
@@ -37,15 +38,13 @@ function createHost(tag: "div" | "span", className: string): HTMLElement {
 }
 
 /** Mount the global rules once; they live for the whole session. */
-export function mountGlobalStyles(): void {
-  const host = createHost("div", "dad-global-styles");
-  host.hidden = true;
-  document.body.append(host);
-  createRoot(host).render(
+export function mountSessionStyles(): void {
+  mountGlobalStyles(
     <>
       <AttackCardGlobalStyles />
       <HpUndoGlobalStyles />
-    </>
+    </>,
+    "dad-global-styles"
   );
 }
 
