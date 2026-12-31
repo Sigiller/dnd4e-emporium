@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { MODULE_ID } from "../../constants.js";
-import { localize as loc } from "../../i18n.js";
+import { localize as loc } from "@sigiller/foundry-kit/i18n";
 import type { PartySnapshot } from "../../party/party-data.js";
 import type { InventorySection } from "../../party/inventory-prep.js";
 import { PartyOverviewSidebar } from "../components/stash/PartyOverviewSidebar.js";

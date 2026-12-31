@@ -18,7 +18,7 @@ import {
   readItemDescription,
   requireActorId,
 } from "../types/dnd4e.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 
 export interface PartySkillCompact {
   key: string;

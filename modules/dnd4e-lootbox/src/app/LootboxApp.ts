@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { openLootbox, currentOdds } from "../open/open-box.js";
 import { getPartyMembers } from "../party/party-members.js";
 import { getChatVisibility, getLootboxConfig, onLootboxConfigChange } from "../settings.js";

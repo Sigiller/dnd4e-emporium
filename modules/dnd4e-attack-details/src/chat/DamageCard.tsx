@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { createPortal } from "react-dom";
 import { MODULE_ID } from "../constants.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { attackDetailsTheme } from "../styles/theme.js";
 import { Modifiers } from "./AttackCard.js";
 import { OutcomeText, ResultLabel, ResultLine, TypeTotal, TypeTotals } from "./AttackCard.styles.js";

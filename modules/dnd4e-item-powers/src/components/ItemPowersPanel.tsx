@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from "react";
 import { grantsSystemPowers } from "../system-powers.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { grantMissingPowers, importCompendiumPowers, itemPowers, missingItemPowers, linkDroppedPower, linkPower, unlinkedPowers, unlinkPower } from "../item-powers.js";
 import { powerChipView } from "../power-view.js";
 import { powerUsage, type Dnd4eItem } from "../types/dnd4e.js";

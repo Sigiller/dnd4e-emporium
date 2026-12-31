@@ -6,7 +6,8 @@
   "description": "Shared build configs and code for the dnd4e-emporium Foundry modules. Bundled into each module; not a module of its own.",
   "exports": {
     "./vite": "./config/vite.js",
-    "./eslint": "./config/eslint.js"
+    "./eslint": "./config/eslint.js",
+    "./i18n": "./src/i18n.ts"
   },
   "scripts": {
     "lint": "eslint .",

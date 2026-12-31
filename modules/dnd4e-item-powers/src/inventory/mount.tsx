@@ -1,7 +1,7 @@
 import { PowerBadge } from "../components/PowerBadge.js";
 import { chipLabel } from "../components/PowerChip.js";
 import { CSS_PREFIX } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { actorItemPowers, applyPower, itemPowers, type LinkedPower } from "../item-powers.js";
 import { ensureHost, renderPortals, type PortalEntry } from "../portals.js";
 import { powerShortName } from "../power-view.js";

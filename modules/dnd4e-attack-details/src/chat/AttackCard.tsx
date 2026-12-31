@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { MODULE_ID } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import {
   AdjustedValue,
   BaseValue,

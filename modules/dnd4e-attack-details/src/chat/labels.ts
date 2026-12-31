@@ -1,4 +1,4 @@
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { getDefenceVisibility, getMarginVisibility, showKeywords, showModifiers, showNpcModifiers } from "../settings.js";
 import type { CardLabels, Viewer } from "./view.js";
 

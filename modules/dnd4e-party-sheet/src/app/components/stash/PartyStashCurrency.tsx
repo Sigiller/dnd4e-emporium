@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { MODULE_ID } from "../../../constants.js";
-import { localize } from "../../../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { getGameActors } from "../../../types/dnd4e.js";
 import { CURRENCY_ICONS } from "../../../party/currency-display.js";
 import { getStashCurrencyRows } from "../../../party/stash-currency.js";

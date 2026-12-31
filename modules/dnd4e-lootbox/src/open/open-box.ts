@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { boxOdds, type BoxOdds } from "../model/distribution.js";
 import { clampLevel } from "../model/pool-fallback.js";
 import { priceFor } from "../model/config.js";

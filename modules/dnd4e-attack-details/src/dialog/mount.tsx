@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
 import { MODULE_ID } from "../constants.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { showTargetTabs } from "../settings.js";
 import { schemeForTextColour } from "../styles/scheme.js";
 import { attackDetailsTheme, dialogVariables } from "../styles/theme.js";

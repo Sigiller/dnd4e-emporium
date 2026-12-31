@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEven
 import { createPortal } from "react-dom";
 import { DURATION_CHOICES } from "../config.js";
 import { PALETTE_COLUMNS } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import {
   applyPaletteColumns,
   clampColumns,

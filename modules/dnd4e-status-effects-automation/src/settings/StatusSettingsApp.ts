@@ -1,4 +1,4 @@
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { getStatusOptions, onStatusOptionsChange, setStatusOptions } from "../status-options.js";
 import { statusEffects } from "../types/dnd4e.js";
 import { createRoot, type Root } from "react-dom/client";

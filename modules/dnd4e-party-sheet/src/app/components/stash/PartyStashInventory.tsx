@@ -5,7 +5,7 @@ import {
   type InventoryRow,
   type InventorySection,
 } from "../../../party/inventory-prep.js";
-import { localize } from "../../../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { deleteStashItem, editStashItem } from "../../../party/stash-item-controls.js";
 import { getGameActors } from "../../../types/dnd4e.js";
 import { StashInventoryRoot } from "./PartyStash.styles.js";

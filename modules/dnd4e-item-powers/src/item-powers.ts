@@ -3,7 +3,7 @@
  * the way the Powers tab does, and stores hand-made links as a flag on the power.
  */
 import { ITEM_FLAG, ITEM_POWERS_PACK, MODULE_ID } from "./constants.js";
-import { formatMessage, localize } from "./i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import {
   matchCompendiumPowers,
   resolveItemPowers,

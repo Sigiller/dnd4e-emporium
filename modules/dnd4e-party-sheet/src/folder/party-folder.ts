@@ -2,7 +2,7 @@ import { MODULE_ID } from "../constants.js";
 import { getPartyFolder, resolvePartyContext } from "../party/party-store.js";
 import { getPartyFolderName } from "../settings.js";
 import { openPartySheet } from "../app/PartySheetApp.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 
 const SHEET_BUTTON_CLASS = "party-sheet-folder-btn";
 

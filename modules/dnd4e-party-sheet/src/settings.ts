@@ -1,5 +1,5 @@
 import { MODULE_ID } from "./constants.js";
-import { localize } from "./i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 
 export const SETTING_PARTY_FOLDER = "partyFolderName";
 export const SETTING_ALLOW_PLAYER_STASH_CURRENCY = "allowPlayerStashCurrency";

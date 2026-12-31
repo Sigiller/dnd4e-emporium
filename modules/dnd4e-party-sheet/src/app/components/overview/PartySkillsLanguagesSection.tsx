@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { MODULE_ID } from "../../../constants.js";
-import { localize as loc } from "../../../i18n.js";
+import { localize as loc } from "@sigiller/foundry-kit/i18n";
 import type { PartySnapshot } from "../../../party/party-data.js";
 import { isOverviewCollapsed, setOverviewCollapsed } from "../../../settings.js";
 import { PartyLanguages } from "../languages/PartyLanguages.js";

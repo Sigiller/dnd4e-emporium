@@ -5,7 +5,7 @@ import {
   type PartyFolderFlags,
   type StashActorFlags,
 } from "../constants.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import {
   createActorDocuments,
   getGameActors,

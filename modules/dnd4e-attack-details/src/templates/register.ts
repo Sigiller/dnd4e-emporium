@@ -5,7 +5,7 @@
  */
 import { ATTACK_FLAG, DAMAGE_FLAG, MODULE_ID } from "../constants.js";
 import { attackDialogOpen } from "../dialog/sync.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { attackAfterTemplate, getAreaTargeting, removeAreaTemplates } from "../settings.js";
 import type { AttackingItemLike, PowerUserLike, TemplatePowerLike, TemplateRegionLike } from "../types/dnd4e.js";
 import { afterTemplate, areaTargetRule, isOwnTargetMode, ownModeRule, pickAreaTargets, templateLasts, type AreaCandidate, type AreaPower } from "./area-targets.js";

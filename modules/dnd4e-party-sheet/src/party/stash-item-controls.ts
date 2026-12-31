@@ -1,4 +1,4 @@
-import { formatMessage } from "../i18n.js";
+import { formatMessage } from "@sigiller/foundry-kit/i18n";
 import { getGameActors } from "../types/dnd4e.js";
 import { logItemDeleted } from "./stash-chat-log.js";
 import { canEditStash } from "./stash-permissions.js";

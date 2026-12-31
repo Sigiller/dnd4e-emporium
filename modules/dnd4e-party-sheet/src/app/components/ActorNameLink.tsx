@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from "react";
 import styled from "styled-components";
 import { MODULE_ID } from "../../constants.js";
-import { localize } from "../../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import {
   DND4E_ACTOR_INVENTORY_TAB,
   type OpenActorSheetOptions,

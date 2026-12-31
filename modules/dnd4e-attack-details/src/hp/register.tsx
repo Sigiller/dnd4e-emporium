@@ -8,7 +8,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
 import { HP_FLAG, MODULE_ID } from "../constants.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { attackDetailsTheme } from "../styles/theme.js";
 import type { HpActorLike } from "../types/dnd4e.js";
 import { buildHpFlag, hpChangeOf, readHpFlag, takePending, undoneValues, type HpChangeFlag, type PendingChange } from "./hp-change.js";

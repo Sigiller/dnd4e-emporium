@@ -6,7 +6,7 @@ import { currencyToGp, roundGp } from "../party/wealth.js";
 import { getPartyFolderName } from "../settings.js";
 import { canEditStash, canEditStashCurrency } from "../party/stash-permissions.js";
 import { readRitualcomp, readStashCurrency, requireActorId } from "../types/dnd4e.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { mountPartySheet, unmountPartySheet } from "./mount.js";
 import type { PartySheetProps } from "./PartySheetRoot.js";
 

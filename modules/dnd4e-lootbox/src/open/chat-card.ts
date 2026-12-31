@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { lootboxTheme as t } from "../styles/theme.js";
 import { escapeHtml, formatGp, formatRatio, RARITY_KEYS, VERDICT_KEYS } from "./format.js";
 import type { SellRatios } from "../model/types.js";

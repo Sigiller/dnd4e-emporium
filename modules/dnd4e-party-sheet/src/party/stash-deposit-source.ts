@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.js";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { isStashActor } from "./stash-actor.js";
 
 export type StashDepositSource = "inventory" | "compendium" | "itemsDirectory";

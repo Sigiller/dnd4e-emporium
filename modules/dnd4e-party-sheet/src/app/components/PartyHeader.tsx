@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MODULE_ID, type PartyFolderFlags } from "../../constants.js";
-import { localize as loc } from "../../i18n.js";
+import { localize as loc } from "@sigiller/foundry-kit/i18n";
 import {
   EmblemButton,
   Header,

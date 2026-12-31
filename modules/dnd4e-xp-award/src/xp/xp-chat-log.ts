@@ -1,5 +1,5 @@
 import { MODULE_ID, XP_AWARD_FLAG } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { getActorTokenImage } from "./actor-presentation.js";
 import { xpAwardTheme } from "../styles/theme.js";
 import { revertXpRewards } from "./actor-xp.js";

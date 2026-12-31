@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { MAX_LEVEL, MIN_LEVEL, MODULE_ID } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { meetsTargets } from "../model/calibrate.js";
 import { priceFor, type LootboxConfig } from "../model/config.js";
 import { formatGp, formatPercent, formatRatio, VERDICT_KEYS } from "../open/format.js";

@@ -13,7 +13,7 @@
  * change.
  */
 import { MODULE_ID } from "./constants.js";
-import { formatMessage } from "./i18n.js";
+import { formatMessage } from "@sigiller/foundry-kit/i18n";
 import { receiveSocketEvent, gameSocket } from "./socket.js";
 import {
   actorEffectSources,

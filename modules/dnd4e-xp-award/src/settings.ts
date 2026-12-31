@@ -1,5 +1,5 @@
 import { MODULE_ID, PARTY_SHEET_FOLDER_SETTING, PARTY_SHEET_MODULE_ID } from "./constants.js";
-import { localize } from "./i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 
 export const SETTING_SHOW_ON_COMBAT_END = "showOnCombatEnd";
 export const SETTING_INDIVIDUAL_XP = "individualXp";

@@ -1,6 +1,6 @@
 import { chipLabel } from "../components/PowerChip.js";
 import { CSS_PREFIX } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { applyPower, itemPowers, linkedPowerSpent, needsRecharge, rechargePower } from "../item-powers.js";
 import { powerChipView, powerShortName } from "../power-view.js";
 import { asDnd4eItem, isPhysicalItem, powerUsage, type Dnd4eActor, type Dnd4eItem } from "../types/dnd4e.js";

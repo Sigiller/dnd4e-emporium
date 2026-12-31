@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.js";
-import { formatMessage } from "../i18n.js";
+import { formatMessage } from "@sigiller/foundry-kit/i18n";
 import { isStashChatEnabled } from "../settings.js";
 import { CURRENCY_DISPLAY_ORDER, RITUALCOMP_RS_KEY } from "./currency-display.js";
 import { getCurrencyLabel, type CurrencyDeltas } from "./stash-currency.js";

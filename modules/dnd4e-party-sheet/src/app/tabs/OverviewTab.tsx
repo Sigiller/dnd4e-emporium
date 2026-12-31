@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../constants.js";
-import { localize as loc } from "../../i18n.js";
+import { localize as loc } from "@sigiller/foundry-kit/i18n";
 import type { PartySnapshot } from "../../party/party-data.js";
 import { PartySkillsLanguagesSection } from "../components/overview/PartySkillsLanguagesSection.js";
 import { MemberCard } from "../components/members/MemberCard.js";

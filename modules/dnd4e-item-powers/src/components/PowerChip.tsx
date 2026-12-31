@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { localize } from "../i18n.js";
+import { localize } from "@sigiller/foundry-kit/i18n";
 import { outOfStock } from "../consumables.js";
 import { applyPower, cardPaysForUse, linkedPowerSpent, type ItemCardMessage } from "../item-powers.js";
 import { distinctPowerName, powerChipView, pipStates } from "../power-view.js";

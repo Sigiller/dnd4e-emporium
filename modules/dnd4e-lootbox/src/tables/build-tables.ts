@@ -1,5 +1,5 @@
 import { CONSUMABLES_PACK_ID, EQUIPMENT_PACK_ID, MODULE_ID, POOLS_FOLDER_NAME, ROOT_FOLDER_NAME } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { isItemType, poolEntryWeights } from "../model/type-weights.js";
 import type { ItemKind, ItemType, LootboxModel, TypeWeights } from "../model/types.js";
 import { CLASSIFY_INDEX_FIELDS, classifyItem, type CompendiumItemLike, type PoolEntry } from "../pool/classify.js";

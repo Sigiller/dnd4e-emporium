@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.js";
-import { formatMessage, localize } from "../i18n.js";
+import { formatMessage, localize } from "@sigiller/foundry-kit/i18n";
 import { nearestPoolLevel } from "../model/pool-fallback.js";
 import { poolCellKey } from "../model/types.js";
 import { createTableDrawer, drawPoolItemExcept, findLootboxTables, type LootboxTables } from "../tables/registry.js";
