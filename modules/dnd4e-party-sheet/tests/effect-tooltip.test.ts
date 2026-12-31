@@ -6,6 +6,7 @@ import {
   type EffectSummary,
   changeLabel,
   changeText,
+  changeValueText,
   descriptionExcerpt,
   effectTooltipHtml,
 } from "../src/party/effect-tooltip.js";
@@ -259,5 +260,23 @@ describe("effectTooltipHtml", () => {
     );
     assert.ok(html.includes("&lt;b&gt;Bold&lt;/b&gt; &amp; co"));
     assert.ok(html.includes("<li>AC &lt;x&gt;</li>"));
+  });
+});
+
+describe("changeValueText", () => {
+  it("keeps strings and stringifies numbers and booleans", () => {
+    assert.equal(changeValueText("@abilities.str.mod"), "@abilities.str.mod");
+    assert.equal(changeValueText(2), "2");
+    assert.equal(changeValueText(true), "true");
+  });
+
+  it("gives an empty string for a missing value", () => {
+    assert.equal(changeValueText(null), "");
+    assert.equal(changeValueText(undefined), "");
+  });
+
+  it("shows objects and arrays as JSON", () => {
+    assert.equal(changeValueText({ a: 1 }), '{"a":1}');
+    assert.equal(changeValueText([1, 2]), "[1,2]");
   });
 });

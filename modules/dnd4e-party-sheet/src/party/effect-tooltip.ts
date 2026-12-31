@@ -98,6 +98,17 @@ const POWER_SCOPES: Readonly<Record<string, EffectTextId>> = {
 
 const PLAIN_NUMBER = /^[-+]?\d+(?:\.\d+)?$/;
 
+/**
+ * Text of an effect change's value. Foundry types it as `unknown`: dnd4e stores strings (formulas) and numbers, but a
+ * value written by a macro or another module can be anything; objects and arrays are shown as JSON.
+ */
+export function changeValueText(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") return String(value);
+  return JSON.stringify(value) ?? "";
+}
+
 export function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")

@@ -3,13 +3,18 @@
  * Verify pinned dnd4e still exposes symbols used by dnd4e-party-sheet (libWrapper / hooks).
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const moduleRoot = path.resolve(__dirname, "..");
-const systemRoot = path.resolve(moduleRoot, "../../systems/dnd4e");
-const pkg = JSON.parse(fs.readFileSync(path.join(moduleRoot, "package.json"), "utf8"));
+// The pinned system version is in the monorepo's root package.json (CI clones that version).
+const repoRoot = path.resolve(__dirname, "../../..");
+// CI sets DND4E_SYSTEM_DIR to its clone; locally the system of the Foundry install is used.
+const systemRoot = path.resolve(
+	process.env.DND4E_SYSTEM_DIR ?? path.join(os.homedir(), "Foundry12/Data/systems/dnd4e")
+);
+const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8"));
 const EXPECTED_VERSION = pkg.dnd4eSystem.version;
 const ACTOR_SHEET_REL = "module/applications/sheets/actor-sheet.mjs";
 
@@ -28,7 +33,7 @@ function ok(name, pass, detail = "") {
 }
 
 if (!systemExists()) {
-	ok("systems/dnd4e present", false, `Expected ${systemRoot} (clone dnd4e ${EXPECTED_VERSION} for local verify)`);
+	ok("systems/dnd4e present", false, `Expected ${systemRoot} (set DND4E_SYSTEM_DIR to a dnd4e ${EXPECTED_VERSION} checkout)`);
 	console.log(JSON.stringify({ systemVersion: null, allPass: false, checks }, null, 2));
 	process.exit(1);
 }

@@ -4,10 +4,10 @@ Foundry VTT v14 module for the **dnd4e** system: party overview (skills, languag
 
 ## Install
 
-Manifest URL (always use **latest** for updates):
+Manifest URL:
 
 ```
-https://github.com/Sigiller/dnd4e-party-sheet/releases/latest/download/module.json
+https://github.com/Sigiller/dnd4e-emporium/releases/download/dnd4e-party-sheet-latest/module.json
 ```
 
 ## Setup
@@ -22,64 +22,23 @@ A hidden **Party Stash** NPC is created in the Party folder for shared inventory
 
 ## Development
 
-```bash
-cd Data/modules/dnd4e-party-sheet
-npm install        # installs Husky pre-push hook via prepare
-npm run build      # outputs dist/main.js (styles via styled-components in bundle)
-npm run dev        # watch mode
-npm run test
-```
-
-### E2E (local Foundry)
-
-Requires a running Foundry instance and a configured **dnd4e** world. Configuration lives in **`Data/tools/foundry-e2e/.env`** (copy from `.env.example`).
-
-```env
-FVTT_WORLD=your-world-id          # world id from Foundry setup
-E2E_PARTY_FOLDER=Party            # actor folder name (module setting)
-E2E_USER_GM=Gamemaster            # GM account on /join
-E2E_USER_PLAYER=Player            # player account (party member)
-E2E_USER_PLAYER2=Player2          # second player (optional)
-E2E_ACTOR_PARTY_MEMBER=YourPC     # PC in party folder (optional; auto-discover if empty)
-```
-
-Full details: [`e2e/README.md`](e2e/README.md).
+This module lives in the [dnd4e-emporium](https://github.com/Sigiller/dnd4e-emporium) monorepo. Run `npm ci` at the
+repository root, then from this folder:
 
 ```bash
-cd Data/tools/foundry-e2e && npm run setup   # once
-
-cd Data/modules/dnd4e-party-sheet
-npm run check
-npm run e2e:smoke   # 24 tests: smoke + regression + foundry-core (~2–3 min)
-npm run e2e:perf    # performance baselines (advisory)
-npm run e2e         # build + smoke + perf
+npm run check      # lint + typecheck + tests + system hook check + build
+npm run dev        # rebuild dist/ on change
 ```
 
-Timing report after smoke: `e2e/reports/timing-<timestamp>.json`.
+`npm run verify:system` (part of `check`) checks that the dnd4e system still has the sheet methods this module wraps.
+It reads the system from `DND4E_SYSTEM_DIR`, by default `~/Foundry12/Data/systems/dnd4e`; the expected version is
+`dnd4eSystem.version` in the monorepo's root `package.json`. After a rebuild, hard-reload the Foundry tab: module
+scripts are cached by version.
 
-Before release:
+## Releases
 
-```bash
-npm run check && npm run e2e:smoke
-```
-
-Commit `dist/` before tagging a release, or let GitHub Actions build on tag push.
-
-## Release
-
-```bash
-# Bump version in module.json, then:
-git tag v0.8.0
-git push origin v0.8.0
-```
-
-Husky pre-push blocks tag pushes when the tag (`vX.Y.Z`) does not match
-`module.json` `version`, and runs **e2e:smoke** when Foundry is reachable
-(`SKIP_E2E=1` to skip). Manual check:
-
-```bash
-npm run verify-tag-version -- refs/tags/v0.6.2 push
-```
+Bump `version` in `module.json` and `package.json` together, then push the tag `dnd4e-party-sheet-vX.Y.Z`. The
+monorepo release workflow builds `module.zip` and `module.json` and updates the manifest URL above.
 
 ## Recommended modules
 

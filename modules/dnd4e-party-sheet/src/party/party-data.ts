@@ -6,6 +6,7 @@ import {
   type EffectLabels,
   type EffectLookupTable,
   type EffectSummary,
+  changeValueText,
   effectTooltipHtml,
 } from "./effect-tooltip.js";
 import { currencyToGp } from "./wealth.js";
@@ -148,8 +149,10 @@ function summarizeEffect(effect: ActiveEffect.Implementation, rollData: object, 
     sourceName: source?.name ?? "",
     sourceDescription: source ? readItemDescription(source) : "",
     changes: effect.changes.map((change) => {
-      const value = String(change.value ?? "");
-      return { key: change.key, mode: Number(change.mode), value, evaluated: evaluateChangeValue(value, rollData) };
+      // Foundry v14 still sets the v13 numeric `mode` next to the new string `type`; fvtt-types declares only `type`.
+      const { mode } = change as unknown as { mode?: unknown };
+      const value = changeValueText(change.value);
+      return { key: change.key ?? "", mode: Number(mode), value, evaluated: evaluateChangeValue(value, rollData) };
     }),
     dots: (system.dots ?? []).map((dot) => ({
       amount: String(dot.amount ?? ""),
