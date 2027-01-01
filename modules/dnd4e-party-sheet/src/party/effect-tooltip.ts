@@ -4,8 +4,19 @@
  * document data and localized labels.
  */
 
-/** Core ActiveEffect change modes (CONST.ACTIVE_EFFECT_MODES). */
-export const EFFECT_MODE = { CUSTOM: 0, MULTIPLY: 1, ADD: 2, DOWNGRADE: 3, UPGRADE: 4, OVERRIDE: 5 } as const;
+/**
+ * Core ActiveEffect change types (the keys of CONST.ACTIVE_EFFECT_CHANGE_TYPES, Foundry v14). Systems and modules may
+ * use other strings, such as "custom.7" for a migrated v13 custom mode; those are shown as written.
+ */
+export const EFFECT_CHANGE_TYPE = {
+  CUSTOM: "custom",
+  MULTIPLY: "multiply",
+  ADD: "add",
+  SUBTRACT: "subtract",
+  DOWNGRADE: "downgrade",
+  UPGRADE: "upgrade",
+  OVERRIDE: "override",
+} as const;
 
 /** Longest description excerpt shown, in characters of plain text. */
 export const DESCRIPTION_EXCERPT_CHARS = 600;
@@ -53,7 +64,8 @@ export interface EffectLabels {
 
 export interface ChangeSummary {
   key: string;
-  mode: number;
+  /** The change type (EFFECT_CHANGE_TYPE, or a system's own string). */
+  type: string;
   value: string;
   /** The value with the actor's roll data applied, when it evaluates to a number. */
   evaluated: number | null;
@@ -216,7 +228,8 @@ function signed(value: number): string {
 
 /**
  * The change's value as text, plus the formula it came from when the value was not a plain number:
- * ADD "+2", OVERRIDE "= 12", MULTIPLY "× 2", UPGRADE "at least 1", DOWNGRADE "at most 1", CUSTOM as written.
+ * add "+2", subtract "-2", override "= 12", multiply "× 2", upgrade "at least 1", downgrade "at most 1"; custom and
+ * unknown types as written.
  */
 export function formatChangeValue(change: ChangeSummary, labels: EffectLabels): { value: string; formula: string } {
   const raw = change.value.trim();
@@ -225,16 +238,18 @@ export function formatChangeValue(change: ChangeSummary, labels: EffectLabels): 
   const formula = !plain && raw && number !== null ? raw : "";
   const shown = number !== null ? String(number) : raw;
 
-  switch (change.mode) {
-    case EFFECT_MODE.ADD:
+  switch (change.type) {
+    case EFFECT_CHANGE_TYPE.ADD:
       return { value: number !== null ? signed(number) : `+${raw}`, formula };
-    case EFFECT_MODE.OVERRIDE:
+    case EFFECT_CHANGE_TYPE.SUBTRACT:
+      return { value: number !== null ? signed(-number) : `-${raw}`, formula };
+    case EFFECT_CHANGE_TYPE.OVERRIDE:
       return { value: `= ${shown}`, formula };
-    case EFFECT_MODE.MULTIPLY:
+    case EFFECT_CHANGE_TYPE.MULTIPLY:
       return { value: `× ${shown}`, formula };
-    case EFFECT_MODE.UPGRADE:
+    case EFFECT_CHANGE_TYPE.UPGRADE:
       return { value: `${labels.text("atLeast")} ${shown}`, formula };
-    case EFFECT_MODE.DOWNGRADE:
+    case EFFECT_CHANGE_TYPE.DOWNGRADE:
       return { value: `${labels.text("atMost")} ${shown}`, formula };
     default:
       return { value: raw, formula: "" };

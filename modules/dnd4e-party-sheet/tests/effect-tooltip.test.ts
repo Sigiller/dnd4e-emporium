@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
-  EFFECT_MODE,
+  EFFECT_CHANGE_TYPE,
   type EffectLabels,
   type EffectSummary,
   changeLabel,
@@ -58,9 +58,9 @@ const labels: EffectLabels = {
   lookup: (table, id) => tables[table]?.[id],
 };
 
-const change = (key: string, mode: number, value: string, evaluated: number | null = null) => ({
+const change = (key: string, type: string, value: string, evaluated: number | null = null) => ({
   key,
-  mode,
+  type,
   value,
   evaluated,
 });
@@ -108,56 +108,74 @@ describe("changeLabel", () => {
 
 describe("changeText", () => {
   it("shows additive bonuses signed with the bonus type", () => {
-    assert.equal(changeText(change("system.skills.his.untyped", EFFECT_MODE.ADD, "2"), labels), "History +2 (untyped)");
+    assert.equal(changeText(change("system.skills.his.untyped", EFFECT_CHANGE_TYPE.ADD, "2"), labels), "History +2 (untyped)");
     assert.equal(
-      changeText(change("system.details.surges.untyped", EFFECT_MODE.ADD, "-2"), labels),
+      changeText(change("system.details.surges.untyped", EFFECT_CHANGE_TYPE.ADD, "-2"), labels),
       "Healing surges -2 (untyped)"
     );
-    assert.equal(changeText(change("system.defences.ac.value", EFFECT_MODE.ADD, "1"), labels), "AC +1");
+    assert.equal(changeText(change("system.defences.ac.value", EFFECT_CHANGE_TYPE.ADD, "1"), labels), "AC +1");
   });
 
   it("shows the evaluated number and keeps the formula for reference", () => {
     assert.equal(
-      changeText(change("system.details.surges.max", EFFECT_MODE.ADD, "7+@conMod", 9), labels),
+      changeText(change("system.details.surges.max", EFFECT_CHANGE_TYPE.ADD, "7+@conMod", 9), labels),
       "Healing surges +9 (7+@conMod)"
     );
     assert.equal(
-      changeText(change("system.defences.wil.feat", EFFECT_MODE.ADD, "@tier", 2), labels),
+      changeText(change("system.defences.wil.feat", EFFECT_CHANGE_TYPE.ADD, "@tier", 2), labels),
       "Will +2 (feat; @tier)"
     );
     assert.equal(
-      changeText(change("power.damage.global.untyped", EFFECT_MODE.ADD, "1 * @bloodied", 0), labels),
+      changeText(change("power.damage.global.untyped", EFFECT_CHANGE_TYPE.ADD, "1 * @bloodied", 0), labels),
       "Damage (all powers) +0 (untyped; 1 * @bloodied)"
     );
   });
 
   it("falls back to the raw formula when it could not be evaluated", () => {
     assert.equal(
-      changeText(change("system.modifiers.attack.feat", EFFECT_MODE.ADD, "@tiear"), labels),
+      changeText(change("system.modifiers.attack.feat", EFFECT_CHANGE_TYPE.ADD, "@tiear"), labels),
       "Global Attack Modifier +@tiear (feat)"
     );
   });
 
-  it("formats override, multiply, upgrade, downgrade and custom modes", () => {
+  it("formats subtract as a negated number, or the raw formula after a minus", () => {
+    assert.equal(changeText(change("system.defences.ac.value", EFFECT_CHANGE_TYPE.SUBTRACT, "2"), labels), "AC -2");
+    assert.equal(changeText(change("system.defences.ac.value", EFFECT_CHANGE_TYPE.SUBTRACT, "-1"), labels), "AC +1");
     assert.equal(
-      changeText(change("system.attributes.hp.starting", EFFECT_MODE.OVERRIDE, "12"), labels),
+      changeText(change("system.defences.wil.feat", EFFECT_CHANGE_TYPE.SUBTRACT, "@tier", 2), labels),
+      "Will -2 (feat; @tier)"
+    );
+    assert.equal(
+      changeText(change("system.modifiers.attack.feat", EFFECT_CHANGE_TYPE.SUBTRACT, "@tiear"), labels),
+      "Global Attack Modifier -@tiear (feat)"
+    );
+  });
+
+  it("shows a migrated v13 custom mode or a system's own type as written", () => {
+    assert.equal(changeText(change("system.defences.ac.value", "custom.7", "weird"), labels), "AC weird");
+    assert.equal(changeText(change("system.defences.ac.value", "dnd4eSpecial", "3"), labels), "AC 3");
+  });
+
+  it("formats override, multiply, upgrade, downgrade and custom types", () => {
+    assert.equal(
+      changeText(change("system.attributes.hp.starting", EFFECT_CHANGE_TYPE.OVERRIDE, "12"), labels),
       "Hit points at 1st level = 12"
     );
     assert.equal(
-      changeText(change("system.senses.special.dv.value", EFFECT_MODE.OVERRIDE, "true"), labels),
+      changeText(change("system.senses.special.dv.value", EFFECT_CHANGE_TYPE.OVERRIDE, "true"), labels),
       "Darkvision = true"
     );
     assert.equal(
-      changeText(change("system.encumbrance.formulaNorm", EFFECT_MODE.OVERRIDE, "@abilities.str.value * 10 + 200", 300), labels),
+      changeText(change("system.encumbrance.formulaNorm", EFFECT_CHANGE_TYPE.OVERRIDE, "@abilities.str.value * 10 + 200", 300), labels),
       "Carrying capacity = 300 (@abilities.str.value * 10 + 200)"
     );
     assert.equal(
-      changeText(change("system.resistances.poison.res", EFFECT_MODE.UPGRADE, "5 * @tier", 10), labels),
+      changeText(change("system.resistances.poison.res", EFFECT_CHANGE_TYPE.UPGRADE, "5 * @tier", 10), labels),
       "Resist Poison at least 10 (5 * @tier)"
     );
-    assert.equal(changeText(change("system.defences.ac.value", EFFECT_MODE.DOWNGRADE, "20"), labels), "AC at most 20");
-    assert.equal(changeText(change("system.defences.ac.value", EFFECT_MODE.MULTIPLY, "2"), labels), "AC × 2");
-    assert.equal(changeText(change("system.defences.ac.value", EFFECT_MODE.CUSTOM, "weird"), labels), "AC weird");
+    assert.equal(changeText(change("system.defences.ac.value", EFFECT_CHANGE_TYPE.DOWNGRADE, "20"), labels), "AC at most 20");
+    assert.equal(changeText(change("system.defences.ac.value", EFFECT_CHANGE_TYPE.MULTIPLY, "2"), labels), "AC × 2");
+    assert.equal(changeText(change("system.defences.ac.value", EFFECT_CHANGE_TYPE.CUSTOM, "weird"), labels), "AC weird");
   });
 });
 
@@ -202,7 +220,7 @@ describe("effectTooltipHtml", () => {
     description: "",
     sourceName: "Belt of Vigor (Level 2)",
     sourceDescription: "",
-    changes: [change("system.details.surgeBon.item", EFFECT_MODE.ADD, "1")],
+    changes: [change("system.details.surgeBon.item", EFFECT_CHANGE_TYPE.ADD, "1")],
     dots: [],
     duration: "",
     keywords: "",
@@ -246,7 +264,7 @@ describe("effectTooltipHtml", () => {
 
   it("omits the source line when it repeats the effect name and skips empty change keys", () => {
     const html = effectTooltipHtml(
-      { ...base, sourceName: "Belt of Vigor", changes: [change("", EFFECT_MODE.ADD, "")] },
+      { ...base, sourceName: "Belt of Vigor", changes: [change("", EFFECT_CHANGE_TYPE.ADD, "")] },
       labels
     );
     assert.ok(!html.includes("Source:"));
@@ -255,7 +273,7 @@ describe("effectTooltipHtml", () => {
 
   it("escapes markup in names and settings but not in the structure", () => {
     const html = effectTooltipHtml(
-      { ...base, name: "<b>Bold</b> & co", changes: [change("system.defences.ac.value", EFFECT_MODE.CUSTOM, "<x>")] },
+      { ...base, name: "<b>Bold</b> & co", changes: [change("system.defences.ac.value", EFFECT_CHANGE_TYPE.CUSTOM, "<x>")] },
       labels
     );
     assert.ok(html.includes("&lt;b&gt;Bold&lt;/b&gt; &amp; co"));
