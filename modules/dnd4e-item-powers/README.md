@@ -30,6 +30,16 @@ from there, through the same call as a click in the Powers tab (`actor.usePower`
   is left alone. A consumable with none left cannot be used from the badge or the chips, and its image turns grey.
   Sending a consumable to chat already spends one item (the system does it), so the first power used from that card
   spends nothing more.
+- **Passive effects off the card's Effects tray** — dnd4e 0.9.3 lists every effect of an item in the "Effects" tray
+  of its chat card with an apply button. For an effect the item transfers to its owner (a feat's or an equipped
+  item's passive bonus) the button makes a second, permanent copy on the targeted token, and an untyped bonus then
+  counts twice. The module hides those entries, and the tray when nothing else is in it. Cards of powers and
+  consumables are left as the system shows them.
+- **One copy of an applied effect** — every press of an effect's apply button puts one more copy on the token's
+  actor, and two copies of an untyped bonus add up. An effect that carries the flag `dnd4e-item-powers.single` (a key)
+  is kept once per actor: a new copy replaces the earlier ones with the same key, so its duration starts over.
+  `dnd-4e-compendium-enricher` sets the flag on the bonuses a feat, a feature or a magic item gives for a time after
+  an event ("until the end of your next turn"); effects without the flag, those of powers included, are not touched.
 
 Powers stay ordinary power items on the actor; nothing is restructured. A power belongs to an item by, in order:
 a link made on the item sheet (flag `dnd4e-item-powers.item`), the system's own link (`flags.dnd4e.originItem`), or its

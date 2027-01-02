@@ -5,7 +5,16 @@ import { IMAGE_HOST_CLASS } from "../inventory/mount.js";
 import { SPENT_ENTRY_CLASS } from "../inventory/power-menu.js";
 import { PANEL_HOST_CLASS } from "../item-sheet/mount.js";
 
-/** Layout of the hosts this module places in system markup (their content is styled by the components). */
+/** Chat card of an item that is not a power or a consumable (dnd4e: "<type>-card" on every item card). */
+const PASSIVE_ITEM_CARD = ".dnd4e.chat-card.item-card:not(.power-card):not(.consumable-card)";
+
+/** Tray entry of an effect the item transfers to its owner (dnd4e: data-transferred = the effect's "transfer"). */
+const TRANSFERRED_EFFECT = 'li.effect[data-transferred="true"]';
+
+/**
+ * Layout of the hosts this module places in system markup (their content is styled by the components), and one
+ * correction of the system's item card.
+ */
 const GlobalHostStyles = createGlobalStyle`
   .item-image:has(> .${IMAGE_HOST_CLASS}) {
     position: relative;
@@ -28,6 +37,20 @@ const GlobalHostStyles = createGlobalStyle`
 
   .${CHAT_HOST_CLASS} {
     margin: 4px 0;
+  }
+
+  /*
+   * dnd4e 0.9.3 lists every effect of an item in the card's Effects tray with an "apply" button. A transferred
+   * effect already acts on the owner of the item; the button would put a second, permanent copy on the targeted
+   * token (an untyped bonus then counts twice). Cards of powers and consumables keep every entry.
+   */
+  ${PASSIVE_ITEM_CARD} .effects-tray ${TRANSFERRED_EFFECT} {
+    display: none;
+  }
+
+  /* Nothing left to apply: no empty tray. */
+  ${PASSIVE_ITEM_CARD} .effects-tray:not(:has(li.effect:not([data-transferred="true"]))) {
+    display: none;
   }
 `;
 
